@@ -8,10 +8,10 @@ Private, static product prototype for a premium streaming service built in Niger
 - Transparent liquid-glass interface with layered bubbles and adaptive layouts
 - Eight Nollywood titles and eight international favourites loaded from the same metadata service used by Vidy's movie page
 - Three complete classic films streamed from Internet Archive records marked Public Domain
-- Official trailer playback through YouTube's privacy-enhanced embed
+- Vidy full-title embeds for supported commercial movies, with official preview fallback
 - Native full-length video player with local resume progress
 - Search, watchlist and playback position stored in browser local storage
-- Vidy-compatible commercial-title adapter mapped but disabled pending distribution clearance
+- Vidy movie routes, autoplay delegation and local continue-watching progress
 - Rights-holder partnership and prototype legal surfaces
 - Live-sports provider slot, intentionally disconnected until a licensed feed is selected
 

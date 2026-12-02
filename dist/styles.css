@@ -224,12 +224,19 @@ dialog::backdrop { background: rgba(1,8,4,.72); -webkit-backdrop-filter: blur(16
 .provider-note p { display: grid; gap: 3px; margin: 0; }.provider-note b { font-size: .75rem; }.provider-note small { color: var(--muted); line-height: 1.45; }
 
 .trailer-dialog { width: min(1120px, calc(100vw - 22px)); padding: 0; border: 1px solid rgba(255,255,255,.15); border-radius: 30px; overflow: hidden; color: white; background: #020403; box-shadow: 0 40px 120px rgba(0,0,0,.65); }
+.preview-dialog { position: relative; }
+.preview-mode-badge { position: absolute; z-index: 7; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: rgba(255,255,255,.86); background: rgba(4,14,8,.62); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); font-size: .65rem; font-weight: 800; letter-spacing: .04em; }
+.preview-mode-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 13px var(--green); }
 .trailer-frame { aspect-ratio: 16/9; }.trailer-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
 .player-frame video { width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
 .player-caption > div { display: grid; gap: 5px; }
 .player-caption a { color: rgba(255,255,255,.7); font-size: .72rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.22); }
 .player-caption a:hover { color: var(--green); }
-.trailer-caption { padding: 17px 24px 21px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }.trailer-caption span { color: var(--green); font-size: .64rem; text-transform: uppercase; letter-spacing: .13em; }.trailer-caption strong { font: 700 .9rem 'Manrope'; }
+.trailer-caption { padding: 17px 24px 21px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }.trailer-caption > div { display: grid; gap: 5px; }.trailer-caption span { color: var(--green); font-size: .64rem; text-transform: uppercase; letter-spacing: .13em; }.trailer-caption strong { font: 700 .9rem 'Manrope'; }.trailer-caption p { max-width: 430px; margin: 0; color: var(--muted); font-size: .7rem; line-height: 1.45; text-align: right; }
+.stream-actions { display: flex !important; align-items: center; justify-content: end; gap: 13px; }
+.stream-actions button { flex: 0 0 auto; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: rgba(255,255,255,.78); background: rgba(255,255,255,.06); font-size: .68rem; font-weight: 700; cursor: pointer; }
+.stream-actions button:hover { color: #062614; background: var(--green); }
+.stream-actions button[hidden] { display: none; }
 .legal-dialog h3 { margin-top: 24px; font: 700 1rem 'Manrope'; }.legal-dialog p, .partner-dialog p { color: var(--muted); line-height: 1.7; }
 .partner-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 28px 0; }.partner-grid div { min-height: 130px; padding: 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; display: grid; align-content: end; gap: 7px; background: rgba(255,255,255,.045); }.partner-grid b { font: 700 .9rem 'Manrope'; }.partner-grid span { color: var(--muted); font-size: .72rem; line-height: 1.45; }.small-note { font-size: .72rem; }
 .toast { position: fixed; z-index: 100; left: 50%; bottom: 26px; max-width: calc(100vw - 30px); padding: 12px 17px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: white; background: rgba(8,24,15,.78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 16px 50px rgba(0,0,0,.35); font-size: .76rem; opacity: 0; transform: translate(-50%,18px); pointer-events: none; transition: .25s; }.toast.show { opacity: 1; transform: translate(-50%,0); }
@@ -274,7 +281,7 @@ dialog::backdrop { background: rgba(1,8,4,.72); -webkit-backdrop-filter: blur(16
   .search-results { grid-template-columns: 1fr; }
   .glass-dialog { border-radius: 30px; }.detail-backdrop { min-height: 260px; }.detail-backdrop::after { min-height: 260px; }.detail-body { margin-top: -55px; }
   .partner-grid { grid-template-columns: 1fr; }.partner-grid div { min-height: 100px; }
-  .trailer-caption { align-items: start; flex-direction: column; }
+  .trailer-caption { align-items: start; flex-direction: column; }.trailer-caption p { text-align: left; }.stream-actions { align-items: start; flex-direction: column; }.preview-mode-badge { max-width: calc(100% - 88px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }
 
 @media (prefers-reduced-motion: reduce) {
