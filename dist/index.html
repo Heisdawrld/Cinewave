@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#07140f">
-  <meta name="description" content="A premium discovery experience for Nigerian cinema.">
-  <title>NaijaStream — Nigerian cinema, beautifully discovered</title>
+  <meta name="description" content="A premium movie experience built in Nigeria for stories from everywhere.">
+  <title>NaijaStream — Nigeria's window to world cinema</title>
   <link rel="preconnect" href="https://image.tmdb.org">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@
       <div class="hero-backdrop" aria-hidden="true"></div><div class="hero-vignette" aria-hidden="true"></div>
       <div class="hero-content shell">
         <div class="hero-copy">
-          <div class="eyebrow glass-pill"><span class="live-dot"></span>Nigerian cinema · Curated daily</div>
+          <div class="eyebrow glass-pill"><span class="live-dot"></span>Made in Nigeria · Cinema from everywhere</div>
           <h1 id="hero-title">A Tribe<br>Called Judah</h1>
           <p id="hero-description">Five brothers. One impossible plan. A family story with the pulse of Lagos.</p>
           <div class="hero-meta" id="hero-meta"><span>2023</span><span>2h 14m</span><span>Comedy</span><span>Crime</span></div>
@@ -55,15 +55,15 @@
         <aside class="hero-float glass-panel" aria-label="Featured movie snapshot">
           <div class="float-top"><span>Tonight's feature</span><span class="source-badge">Live metadata</span></div>
           <div class="rating-ring"><strong id="hero-score">9.1</strong><small>TMDB</small></div>
-          <div class="float-copy"><b id="hero-float-title">A Tribe Called Judah</b><span>Selected for Nigeria</span></div>
+          <div class="float-copy"><b id="hero-float-title">A Tribe Called Judah</b><span>Selected for movie lovers</span></div>
           <button class="mini-bubble" id="hero-save" type="button" aria-label="Add featured movie to My List">+</button>
         </aside>
       </div>
       <div class="hero-dock glass-panel shell" aria-label="Service highlights">
         <div><span class="dock-icon">4K</span><p><b>Cinema clarity</b><small>Built for every screen</small></p></div>
         <div><span class="dock-icon"><i class="signal"></i></span><p><b>Data-aware</b><small>Adaptive playback ready</small></p></div>
-        <div><span class="dock-icon">NG</span><p><b>Made for home</b><small>Stories Nigerians love</small></p></div>
-        <div class="dock-provider"><span></span><p><b>Provider layer ready</b><small>Distribution rights pending</small></p></div>
+        <div><span class="dock-icon">NG</span><p><b>Built in Nigeria</b><small>Local heart, global screen</small></p></div>
+        <div class="dock-provider"><span></span><p><b>Full films inside</b><small>Rights-clear classics</small></p></div>
       </div>
     </section>
 
@@ -71,11 +71,16 @@
       <div class="section-heading"><div><span class="kicker">Right now</span><h2>Nollywood, in focus</h2></div><button class="text-button" type="button" data-show-all="featured">View all</button></div>
       <div class="poster-rail" id="featured-row" aria-live="polite"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
 
+      <div class="section-heading compact"><div><span class="kicker">Press play</span><h2>Free full films</h2><p class="section-note">Complete films from sources marked Public Domain—not trailers.</p></div><span class="full-film-key"><i></i> Full movie</span></div>
+      <div class="landscape-rail full-film-rail" id="full-film-row" aria-live="polite"></div>
+
       <section class="feature-band glass-panel" id="collections">
-        <div class="feature-band-copy"><span class="kicker">A new kind of shelf</span><h2>Stories that feel<br>like where we live.</h2><p>Not a copy of somebody else’s homepage. Collections built around Lagos nights, family tables, epic worlds, and Nigerian humour.</p><button class="secondary-action bubble-button" type="button" data-scroll="crime-row">Explore the collection</button></div>
+        <div class="feature-band-copy"><span class="kicker">A new kind of shelf</span><h2>From Lagos<br>to everywhere.</h2><p>Nollywood sits proudly beside African epics, global blockbusters and cinema classics. Nigerian-made does not mean Nigerian-only.</p><button class="secondary-action bubble-button" type="button" data-scroll="world-row">Explore world cinema</button></div>
         <div class="bubble-stack" aria-hidden="true"><div class="art-bubble bubble-a"></div><div class="art-bubble bubble-b"></div><div class="art-bubble bubble-c"></div><span class="floating-tag tag-a">Lagos stories</span><span class="floating-tag tag-b">Epic worlds</span></div>
       </section>
 
+      <div class="section-heading compact"><div><span class="kicker">Around the world</span><h2>Global favourites</h2></div></div>
+      <div class="poster-rail" id="world-row" aria-live="polite"></div>
       <div class="section-heading compact"><div><span class="kicker">Pulse up</span><h2>Crime, power & consequence</h2></div></div>
       <div class="landscape-rail" id="crime-row" aria-live="polite"></div>
       <div class="section-heading compact"><div><span class="kicker">Gather everyone</span><h2>Made for movie night</h2></div></div>
@@ -97,16 +102,18 @@
   </main>
 
   <footer class="site-footer shell">
-    <div><a class="brand footer-brand" href="#home"><span class="brand-glyph"><i></i><i></i></span><span class="brand-name">Naija<span>Stream</span></span></a><p>A private product prototype for a premium Nigerian streaming service.</p></div>
+    <div><a class="brand footer-brand" href="#home"><span class="brand-glyph"><i></i><i></i></span><span class="brand-name">Naija<span>Stream</span></span></a><p>A private product prototype for a premium streaming service built in Nigeria.</p></div>
     <div class="footer-links"><button type="button" data-legal="terms">Terms</button><button type="button" data-legal="privacy">Privacy</button><button type="button" data-legal="rights">Rights & licensing</button></div>
-    <p class="attribution">Movie metadata and imagery: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Trailer playback is provided by YouTube.</p>
+    <p class="attribution">Movie metadata and imagery: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Trailer playback is provided by YouTube. Full classics are streamed from Internet Archive items marked Public Domain.</p>
   </footer>
 
-  <dialog class="glass-dialog search-dialog" id="search-dialog"><div class="dialog-glow" aria-hidden="true"></div><button class="dialog-close round-control" type="button" data-close="search-dialog" aria-label="Close search">×</button><span class="kicker">Find your next story</span><h2>Search Nigerian cinema</h2><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.7a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="search-input" type="search" placeholder="Title, genre, year…" autocomplete="off"></label><p class="search-summary" id="search-summary">Start typing to search the live catalogue.</p><div class="search-results" id="search-results"></div></dialog>
+  <dialog class="glass-dialog search-dialog" id="search-dialog"><div class="dialog-glow" aria-hidden="true"></div><button class="dialog-close round-control" type="button" data-close="search-dialog" aria-label="Close search">×</button><span class="kicker">Find your next story</span><h2>Search every shelf</h2><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.7a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="search-input" type="search" placeholder="Title, genre, year…" autocomplete="off"></label><p class="search-summary" id="search-summary">Start typing to search the live catalogue.</p><div class="search-results" id="search-results"></div></dialog>
 
-  <dialog class="glass-dialog detail-dialog" id="detail-dialog"><button class="dialog-close round-control" type="button" data-close="detail-dialog" aria-label="Close details">×</button><div class="detail-backdrop" id="detail-backdrop"></div><div class="detail-body"><span class="source-badge">Verified movie metadata</span><h2 id="detail-title"></h2><div class="detail-meta" id="detail-meta"></div><p id="detail-overview"></p><div class="detail-actions"><button class="primary-action bubble-button" id="detail-trailer" type="button">Watch trailer</button><button class="secondary-action bubble-button" id="detail-save" type="button">+ My List</button></div><div class="provider-note"><span></span><p><b>Full-film provider is not switched on.</b><small>The Vidy route is technically mapped, but commercial playback requires distribution clearance before launch.</small></p></div></div></dialog>
+  <dialog class="glass-dialog detail-dialog" id="detail-dialog"><button class="dialog-close round-control" type="button" data-close="detail-dialog" aria-label="Close details">×</button><div class="detail-backdrop" id="detail-backdrop"></div><div class="detail-body"><span class="source-badge" id="detail-source">Verified movie metadata</span><h2 id="detail-title"></h2><div class="detail-meta" id="detail-meta"></div><p id="detail-overview"></p><div class="detail-actions"><button class="primary-action bubble-button" id="detail-play" type="button">Watch trailer</button><button class="secondary-action bubble-button" id="detail-save" type="button">+ My List</button></div><div class="provider-note" id="provider-note"><span></span><p><b id="provider-title">Full-film provider is not switched on.</b><small id="provider-copy">Commercial playback requires distribution clearance before launch.</small></p></div></div></dialog>
 
   <dialog class="trailer-dialog" id="trailer-dialog"><button class="dialog-close round-control" type="button" id="trailer-close" aria-label="Close trailer">×</button><div class="trailer-frame"><iframe id="trailer-frame" title="Official trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="trailer-caption"><span>Official trailer preview</span><strong id="trailer-title"></strong></div></dialog>
+
+  <dialog class="trailer-dialog full-player-dialog" id="player-dialog"><button class="dialog-close round-control" type="button" id="player-close" aria-label="Close full movie">×</button><div class="trailer-frame player-frame"><video id="full-player" controls playsinline preload="metadata"></video></div><div class="trailer-caption player-caption"><div><span>Full movie · Public Domain source</span><strong id="player-title"></strong></div><a id="player-source" href="#" target="_blank" rel="noreferrer">View source & rights mark</a></div></dialog>
 
   <dialog class="glass-dialog legal-dialog" id="legal-dialog"><button class="dialog-close round-control" type="button" data-close="legal-dialog" aria-label="Close">×</button><div id="legal-content"></div></dialog>
   <dialog class="glass-dialog partner-dialog" id="partner-dialog"><button class="dialog-close round-control" type="button" data-close="partner-dialog" aria-label="Close">×</button><span class="kicker">Partnership desk</span><h2>Put Nigerian stories in front of the world.</h2><p>This private prototype is preparing for conversations with producers, distributors, cinemas and sports-rights holders.</p><div class="partner-grid"><div><b>Film & series</b><span>Territory-based licensing and premieres</span></div><div><b>Live sports</b><span>Authorized feeds and match-day programming</span></div><div><b>Originals</b><span>Co-productions built for Nigerian audiences</span></div></div><p class="small-note">A verified business contact and rights-submission workflow will replace this prototype panel before launch.</p></dialog>

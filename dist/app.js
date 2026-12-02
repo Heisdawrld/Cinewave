@@ -1,245 +1,55 @@
-const SOURCE_ENDPOINT = 'https://db.wecollege.net/3';
-const IMAGE_ROOT = 'https://image.tmdb.org/t/p';
-const VIDY_PLAYER_ROOT = 'https://www.vidy.st';
-const VIDY_FULL_PLAYBACK_ENABLED = false;
-
-const movieSeeds = [
-  { id: 1206988, trailer: 'pEUZVfeCU94', title: 'A Tribe Called Judah', year: 2023, runtime: 134, rating: 9.1, poster_path: '/9aMG2ftIFqFAN69FdjovKJY0hsd.jpg', backdrop_path: '/jX7Mb37fa7JhB9c3acL1evERNwW.jpg', genres: ['Comedy', 'Crime'], overview: "With the help of their mother, the Judah boys plan to rob a small mall. But when they arrive, they're met by real armed robbers." },
-  { id: 1172009, trailer: 'E_f5GAMFfTM', title: 'The Black Book', year: 2023, runtime: 124, rating: 6.7, poster_path: '/kn28W24slBLyGr8ZIZnxNE5YZrY.jpg', backdrop_path: '/9WxqnP9c29wXd03sALSpxpTx8fk.jpg', genres: ['Action', 'Mystery', 'Thriller'], overview: 'After his son is wrongly accused of kidnapping, a grieving deacon fights a crooked police gang to clear him.' },
-  { id: 1023994, trailer: 'rXIKrHPaB-o', title: 'Aníkúlápó', year: 2022, runtime: 142, rating: 7.1, poster_path: '/xb30hkUpBm23stnVgDJGYGsC0R0.jpg', backdrop_path: '/gCojEROJs4JUVCCMA4fDFGc8OFc.jpg', genres: ['Drama', 'Fantasy'], overview: 'After an affair with a queen leads to his demise, an eager traveler encounters a mystical bird with the power to give him another life.' },
-  { id: 1104040, trailer: 'TBLNplnMVzA', title: 'Gangs of Lagos', year: 2023, runtime: 124, rating: 6.0, poster_path: '/nGwFsB6EXUCr21wzPgtP5juZPSv.jpg', backdrop_path: '/rPSJAElGxOTko1zK6uIlYnTMFxN.jpg', genres: ['Crime'], overview: 'A group of friends navigate their destinies after growing up on the bustling streets of Isale Eko, Lagos.' },
-  { id: 543774, trailer: 'v45GprEyM7U', title: 'Lionheart', year: 2018, runtime: 95, rating: 6.1, poster_path: '/ndS2uJ8Sum1qEU0fn5c8tdGAMDe.jpg', backdrop_path: '/oQb0md9X1S48jwCkYhQzokKzH9z.jpg', genres: ['Drama', 'Comedy'], overview: "To save her father's ailing bus company, Adaeze must find a way to work alongside her unconventional uncle Godswill." },
-  { id: 412196, trailer: 'zbnXd-zCD6I', title: 'The Wedding Party', year: 2016, runtime: 110, rating: 5.3, poster_path: '/qJpP0QJZE1Lcxswchana8opO9uW.jpg', backdrop_path: '/dxknBvE4QZYZlJvV5OwvCpIzSkl.jpg', genres: ['Comedy', 'Romance'], overview: 'A lavish wedding escalates into pure Lagosian chaos in this fast-moving romantic comedy.' },
-  { id: 570465, trailer: 'cF-FQLKaUCk', title: 'King of Boys', year: 2018, runtime: 169, rating: 6.4, poster_path: '/3nO3VboeVLVOwIHMkTRIwTrrKQP.jpg', backdrop_path: '/8lUYBdpIo8ysI9UzVn8Zs1AwB5x.jpg', genres: ['Drama'], overview: 'A powerful businesswoman with a complicated past is drawn into a political struggle that threatens everything she holds dear.' },
-  { id: 1163045, trailer: 'InNrl2-tl58', title: 'Jagun Jagun', year: 2023, runtime: 134, rating: 6.7, poster_path: '/uPZtE5DSo9VIX2N3NPtmTayhgP8.jpg', backdrop_path: '/4Yon9Qmg3U4onL0OywXAHSkFTUG.jpg', genres: ['Action', 'Drama'], overview: 'A young man determined to become a powerful warrior joins an elite army and faces a ruthless warlord.' }
-];
-
-const $ = selector => document.querySelector(selector);
-const $$ = selector => [...document.querySelectorAll(selector)];
-const image = (path, size = 'w500') => path ? `${IMAGE_ROOT}/${size}${path}` : '';
-const runtime = minutes => `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
-
-let catalogue = movieSeeds.map(normalizeMovie);
-let activeMovie = catalogue[0];
-let toastTimer;
-const saved = new Set(JSON.parse(localStorage.getItem('naijastream-real-list') || '[]').map(Number));
-
-function normalizeMovie(raw) {
-  const seed = movieSeeds.find(item => item.id === Number(raw.id)) || raw;
-  return {
-    ...seed,
-    ...raw,
-    id: Number(raw.id),
-    title: raw.title || raw.original_title || seed.title,
-    year: raw.year || Number(String(raw.release_date || '').slice(0, 4)) || seed.year,
-    runtime: Number(raw.runtime || seed.runtime),
-    rating: Number(raw.rating || raw.vote_average || seed.rating).toFixed(1),
-    genres: Array.isArray(raw.genres) ? raw.genres.map(genre => typeof genre === 'string' ? genre : genre.name).filter(Boolean) : seed.genres,
-    overview: raw.overview || seed.overview,
-    poster: image(raw.poster_path || seed.poster_path),
-    backdrop: image(raw.backdrop_path || seed.backdrop_path, 'original'),
-    vidyRoute: `${VIDY_PLAYER_ROOT}/movie/${raw.id}?color=67F59E`
-  };
-}
-
-async function hydrateFromVidyMetadata() {
-  const requests = movieSeeds.map(async seed => {
-    try {
-      const response = await fetch(`${SOURCE_ENDPOINT}/movie/${seed.id}?append_to_response=videos`);
-      if (!response.ok) throw new Error(String(response.status));
-      return normalizeMovie(await response.json());
-    } catch {
-      return normalizeMovie(seed);
-    }
-  });
-  catalogue = await Promise.all(requests);
-  activeMovie = catalogue[0];
-  renderAll();
-}
-
-function posterCard(movie) {
-  return `<article class="media-card" tabindex="0" data-details="${movie.id}" aria-label="${movie.title}, ${movie.year}">
-    <div class="poster-art">
-      <img src="${movie.poster}" alt="${movie.title} poster" loading="lazy">
-      <div class="card-top"><span class="quality-chip">${movie.year}</span><button class="save-bubble ${saved.has(movie.id) ? 'saved' : ''}" type="button" data-save="${movie.id}" aria-label="${saved.has(movie.id) ? 'Remove' : 'Add'} ${movie.title} ${saved.has(movie.id) ? 'from' : 'to'} My List">${saved.has(movie.id) ? '✓' : '+'}</button></div>
-      <span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg></span>
-    </div>
-    <div class="card-info"><strong>${movie.title}</strong><span>${movie.genres.slice(0, 2).join(' · ')} · ${runtime(movie.runtime)}</span></div>
-  </article>`;
-}
-
-function landscapeCard(movie) {
-  return `<article class="landscape-card" tabindex="0" data-details="${movie.id}" aria-label="Details for ${movie.title}">
-    <img src="${movie.backdrop}" alt="" loading="lazy">
-    <div class="landscape-copy"><div><strong>${movie.title}</strong><span>${movie.year} · ${movie.genres.join(' · ')}</span></div><span class="score-chip">${movie.rating}</span></div>
-  </article>`;
-}
-
-function renderAll() {
-  $('#featured-row').innerHTML = catalogue.map(posterCard).join('');
-  $('#crime-row').innerHTML = catalogue.filter(movie => movie.genres.some(genre => ['Crime', 'Action', 'Thriller', 'Drama'].includes(genre))).slice(0, 5).map(landscapeCard).join('');
-  $('#movie-night-row').innerHTML = [...catalogue].reverse().map(posterCard).join('');
-  $('#list-count').textContent = saved.size;
-  setHero(activeMovie);
-}
-
-function formatHeroTitle(title) {
-  const words = title.split(' ');
-  if (words.length < 3) return title;
-  const splitAt = Math.ceil(words.length / 2);
-  return `${words.slice(0, splitAt).join(' ')}<br>${words.slice(splitAt).join(' ')}`;
-}
-
-function setHero(movie) {
-  activeMovie = movie;
-  $('#hero').style.setProperty('--hero-image', `url("${movie.backdrop}")`);
-  $('#hero-title').innerHTML = formatHeroTitle(movie.title);
-  $('#hero-description').textContent = movie.overview;
-  $('#hero-meta').innerHTML = [movie.year, runtime(movie.runtime), ...movie.genres.slice(0, 2)].map(value => `<span>${value}</span>`).join('');
-  $('#hero-score').textContent = movie.rating;
-  $('#hero-float-title').textContent = movie.title;
-  $('#hero-save').textContent = saved.has(movie.id) ? '✓' : '+';
-  $('#hero-save').setAttribute('aria-label', `${saved.has(movie.id) ? 'Remove' : 'Add'} ${movie.title} ${saved.has(movie.id) ? 'from' : 'to'} My List`);
-}
-
-function getMovie(id) { return catalogue.find(movie => movie.id === Number(id)); }
-
-function openDetails(movie) {
-  if (!movie) return;
-  activeMovie = movie;
-  $('#detail-backdrop').style.backgroundImage = `url("${movie.backdrop}")`;
-  $('#detail-title').textContent = movie.title;
-  $('#detail-meta').innerHTML = [movie.year, runtime(movie.runtime), ...movie.genres, `★ ${movie.rating}`].map(value => `<span>${value}</span>`).join('');
-  $('#detail-overview').textContent = movie.overview;
-  $('#detail-trailer').dataset.trailer = movie.id;
-  $('#detail-save').dataset.save = movie.id;
-  $('#detail-save').textContent = saved.has(movie.id) ? '✓ In My List' : '+ My List';
-  $('#detail-dialog').dataset.vidyRoute = movie.vidyRoute;
-  showDialog($('#detail-dialog'));
-}
-
-function openTrailer(movie) {
-  if (!movie?.trailer) return toast('No official trailer is available for this title yet.');
-  $('#detail-dialog').close();
-  $('#trailer-frame').src = `https://www.youtube-nocookie.com/embed/${movie.trailer}?autoplay=1&rel=0&modestbranding=1`;
-  $('#trailer-title').textContent = movie.title;
-  showDialog($('#trailer-dialog'));
-}
-
-function closeTrailer() {
-  $('#trailer-frame').src = 'about:blank';
-  $('#trailer-dialog').close();
-  document.body.classList.remove('modal-open');
-}
-
-function toggleSaved(movie) {
-  if (!movie) return;
-  if (saved.has(movie.id)) { saved.delete(movie.id); toast(`${movie.title} removed from My List`); }
-  else { saved.add(movie.id); toast(`${movie.title} added to My List`); }
-  localStorage.setItem('naijastream-real-list', JSON.stringify([...saved]));
-  renderAll();
-  if ($('#detail-dialog').open && activeMovie.id === movie.id) $('#detail-save').textContent = saved.has(movie.id) ? '✓ In My List' : '+ My List';
-}
-
-function renderSearchResults(results) {
-  $('#search-results').innerHTML = results.map(movie => `<button class="search-result" type="button" data-details="${movie.id}"><img src="${movie.poster}" alt=""><span><b>${movie.title}</b><span>${movie.year} · ${movie.genres.join(' · ')}</span></span></button>`).join('');
-}
-
-function openSearch(mode = 'search') {
-  const dialog = $('#search-dialog');
-  $('#search-input').value = '';
-  if (mode === 'list') {
-    const results = catalogue.filter(movie => saved.has(movie.id));
-    $('#search-summary').textContent = results.length ? `${results.length} saved ${results.length === 1 ? 'title' : 'titles'}` : 'My List is empty. Add a title from any shelf.';
-    renderSearchResults(results);
-  } else {
-    $('#search-summary').textContent = 'Start typing to search the live catalogue.';
-    $('#search-results').innerHTML = '';
-  }
-  showDialog(dialog);
-  if (mode === 'search') setTimeout(() => $('#search-input').focus(), 80);
-}
-
-function normalizeForSearch(value) {
-  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-
-function runSearch(query) {
-  const term = normalizeForSearch(query.trim());
-  if (!term) { $('#search-summary').textContent = 'Start typing to search the live catalogue.'; $('#search-results').innerHTML = ''; return; }
-  const results = catalogue.filter(movie => normalizeForSearch([movie.title, movie.year, ...movie.genres].join(' ')).includes(term));
-  $('#search-summary').textContent = `${results.length} ${results.length === 1 ? 'result' : 'results'} for “${query.trim()}”`;
-  renderSearchResults(results);
-}
-
-function showView(view) {
-  $$('[data-view-panel]').forEach(panel => panel.hidden = panel.dataset.viewPanel !== view);
-  $$('[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === view));
-  if (view === 'home') $('#hero').hidden = false;
-  else $('#hero').hidden = true;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function showDialog(dialog) { dialog.showModal(); document.body.classList.add('modal-open'); }
-function closeDialog(dialog) { if (dialog.open) dialog.close(); if (!$('dialog[open]')) document.body.classList.remove('modal-open'); }
-
-function toast(message) {
-  const element = $('#toast');
-  element.textContent = message;
-  element.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => element.classList.remove('show'), 2300);
-}
-
-const legalCopy = {
-  terms: `<span class="kicker">Prototype terms</span><h2>Terms of use</h2><p>This is a private product prototype. It does not sell subscriptions or provide full-film access. “NaijaStream” is a working name pending formal brand clearance.</p><h3>Production content</h3><p>A title will be made available for full playback only after the applicable territory, term, devices and monetization rights are verified with an authorized producer or distributor.</p><h3>Metadata</h3><p>Movie information and imagery are used for product demonstration and require the appropriate data licence and attribution before commercial launch.</p>`,
-  privacy: `<span class="kicker">Prototype privacy</span><h2>Privacy notice</h2><p>This demonstration stores My List choices in your browser’s local storage. It does not create accounts, collect payment details or transmit identity documents.</p><h3>Production requirement</h3><p>Before launch, a full privacy notice will cover accounts, analytics, payments, watch history, retention, security and user rights.</p>`,
-  rights: `<span class="kicker">Rights first</span><h2>Rights and licensing</h2><p>Metadata discovery and full-film distribution are separate. A working player route does not prove that our service has the right to monetize a title.</p><h3>Provider integration</h3><p>The Vidy route format is mapped but disabled for commercial films in this prototype. Production playback requires documented authorization, availability monitoring and a service agreement.</p><h3>Notices</h3><p>A formal rights portal will let authorized owners identify a work, provide evidence of authority and request prompt investigation or removal.</p>`
-};
-
-document.addEventListener('click', event => {
-  const saveButton = event.target.closest('[data-save]');
-  if (saveButton) { event.stopPropagation(); toggleSaved(getMovie(saveButton.dataset.save)); return; }
-
-  const detailTarget = event.target.closest('[data-details]');
-  if (detailTarget) { openDetails(getMovie(detailTarget.dataset.details)); return; }
-
-  const viewButton = event.target.closest('[data-view]');
-  if (viewButton) { showView(viewButton.dataset.view); return; }
-
-  const scrollButton = event.target.closest('[data-scroll]');
-  if (scrollButton) { showView('home'); setTimeout(() => document.getElementById(scrollButton.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }
-
-  const closeButton = event.target.closest('[data-close]');
-  if (closeButton) { closeDialog(document.getElementById(closeButton.dataset.close)); return; }
-
-  const legalButton = event.target.closest('[data-legal]');
-  if (legalButton) { $('#legal-content').innerHTML = legalCopy[legalButton.dataset.legal]; showDialog($('#legal-dialog')); }
-});
-
-document.addEventListener('keydown', event => {
-  const card = event.target.closest('[data-details]');
-  if (card && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openDetails(getMovie(card.dataset.details)); }
-  if (event.key === 'Escape' && $('#trailer-dialog').open) closeTrailer();
-});
-
-$('#hero-play').addEventListener('click', () => openTrailer(activeMovie));
-$('#hero-info').addEventListener('click', () => openDetails(activeMovie));
-$('#hero-save').addEventListener('click', () => toggleSaved(activeMovie));
-$('#detail-trailer').addEventListener('click', () => openTrailer(getMovie($('#detail-trailer').dataset.trailer)));
-$('#trailer-close').addEventListener('click', closeTrailer);
-$('#search-open').addEventListener('click', () => openSearch('search'));
-$('#list-open').addEventListener('click', () => openSearch('list'));
-$('#search-input').addEventListener('input', event => runSearch(event.target.value));
-$('#partner-open').addEventListener('click', () => showDialog($('#partner-dialog')));
-$('#sports-partner').addEventListener('click', () => showDialog($('#partner-dialog')));
-
-$$('dialog').forEach(dialog => dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog === $('#trailer-dialog') ? closeTrailer() : closeDialog(dialog);
-}));
-
-window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 24), { passive: true });
-
-if (VIDY_FULL_PLAYBACK_ENABLED) console.info('Vidy full-film adapter enabled.');
-renderAll();
-hydrateFromVidyMetadata();
+const API='https://db.wecollege.net/3',IMG='https://image.tmdb.org/t/p',VIDY='https://www.vidy.st';
+const make=(id,region,trailer,title,year,runtime,rating,poster,backdrop,genres,overview)=>({id,region,trailer,title,year,runtime,rating,poster_path:poster,backdrop_path:backdrop,genres,overview});
+const nigerianSeeds=[
+make(1206988,'Nigeria','pEUZVfeCU94','A Tribe Called Judah',2023,134,9.1,'/9aMG2ftIFqFAN69FdjovKJY0hsd.jpg','/jX7Mb37fa7JhB9c3acL1evERNwW.jpg',['Comedy','Crime'],"With the help of their mother, the Judah boys plan to rob a small mall. But when they arrive, they're met by real armed robbers."),
+make(1172009,'Nigeria','E_f5GAMFfTM','The Black Book',2023,124,6.7,'/kn28W24slBLyGr8ZIZnxNE5YZrY.jpg','/9WxqnP9c29wXd03sALSpxpTx8fk.jpg',['Action','Mystery','Thriller'],'A grieving deacon fights a crooked police gang to clear his wrongly accused son.'),
+make(1023994,'Nigeria','rXIKrHPaB-o','Aníkúlápó',2022,142,7.1,'/xb30hkUpBm23stnVgDJGYGsC0R0.jpg','/gCojEROJs4JUVCCMA4fDFGc8OFc.jpg',['Drama','Fantasy'],'An eager traveler encounters a mystical bird with the power to give him another life.'),
+make(1104040,'Nigeria','TBLNplnMVzA','Gangs of Lagos',2023,124,6.0,'/nGwFsB6EXUCr21wzPgtP5juZPSv.jpg','/rPSJAElGxOTko1zK6uIlYnTMFxN.jpg',['Crime'],'Friends navigate their destinies after growing up on the streets of Isale Eko, Lagos.'),
+make(543774,'Nigeria','v45GprEyM7U','Lionheart',2018,95,6.1,'/ndS2uJ8Sum1qEU0fn5c8tdGAMDe.jpg','/oQb0md9X1S48jwCkYhQzokKzH9z.jpg',['Drama','Comedy'],"To save her father's bus company, Adaeze must work alongside her unconventional uncle."),
+make(412196,'Nigeria','zbnXd-zCD6I','The Wedding Party',2016,110,5.3,'/qJpP0QJZE1Lcxswchana8opO9uW.jpg','/dxknBvE4QZYZlJvV5OwvCpIzSkl.jpg',['Comedy','Romance'],'A lavish wedding escalates into pure Lagosian chaos.'),
+make(570465,'Nigeria','cF-FQLKaUCk','King of Boys',2018,169,6.4,'/3nO3VboeVLVOwIHMkTRIwTrrKQP.jpg','/8lUYBdpIo8ysI9UzVn8Zs1AwB5x.jpg',['Drama'],'A powerful businesswoman is drawn into a political struggle that threatens everything.'),
+make(1163045,'Nigeria','InNrl2-tl58','Jagun Jagun',2023,134,6.7,'/uPZtE5DSo9VIX2N3NPtmTayhgP8.jpg','/4Yon9Qmg3U4onL0OywXAHSkFTUG.jpg',['Action','Drama'],'A young man determined to become a warrior joins an elite army and faces a ruthless warlord.')];
+const globalSeeds=[
+make(693134,'Global','U2Qp5pL3ovA','Dune: Part Two',2024,167,8.1,'/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg','/eZ239CUp1d6OryZEBPnO2n87gMG.jpg',['Science Fiction','Adventure'],'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.'),
+make(872585,'Global','qiuSBWVdgLI','Oppenheimer',2023,181,8.0,'/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg','/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg',['Drama','History'],"The story of J. Robert Oppenheimer's role in the development of the atomic bomb."),
+make(414906,'Global','vc7_mH2PWHs','The Batman',2022,177,7.7,'/74xTEgt7R36Fpooo50r9T25onhq.jpg','/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg',['Crime','Mystery','Thriller'],'Batman uncovers corruption in Gotham City while facing the Riddler.'),
+make(545611,'Global','wxN1T1uxQ2g','Everything Everywhere All at Once',2022,140,7.7,'/u68AjlvlutfEIcpmbYpKcdi09ut.jpg','/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg',['Action','Adventure','Science Fiction'],'An aging Chinese immigrant is swept into an adventure across the lives she could have led.'),
+make(505642,'Global','_Z3QKkl1WyM','Black Panther: Wakanda Forever',2022,162,7.0,'/sv1xJUazXeYqALzczSZ3O6nkH75.jpg','/83H0C66AcvkwpG2738VCTHMY9uv.jpg',['Action','Adventure','Science Fiction'],'Wakanda fights to protect its home from intervening world powers.'),
+make(569094,'Global','yFrxzaBLDQM','Spider-Man: Across the Spider-Verse',2023,140,8.3,'/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg','/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg',['Animation','Action','Adventure'],'Miles Morales is catapulted across the Multiverse and must redefine what it means to be a hero.'),
+make(724495,'Global','3RDaPV_rJ1Y','The Woman King',2022,135,7.5,'/438QXt1E3WJWb3PqNniK0tAE5c1.jpg','/dOtH7s8gIP6lt3WfeK4ws8udI3E.jpg',['Action','Drama','History'],'The Agojie warriors of Dahomey prepare the next generation for battle.'),
+make(802219,'Global','ajw425Kuvtw','Bob Marley: One Love',2024,104,6.6,'/1lQftpEARVVB9op4TaYiIbactzG.jpg','/lHPap2xBR7DgWLiu6RsfKESgzAi.jpg',['Music','History','Drama'],'Bob Marley overcomes adversity to become the most famous reggae musician in the world.')];
+const pd=(id,title,year,runtime,rating,slug,file,genres,overview)=>({id,region:'World classic',title,year,runtime,rating,genres,overview,poster:`https://archive.org/services/img/${slug}`,backdrop:`https://archive.org/services/img/${slug}`,fullMovie:`https://archive.org/download/${slug}/${file}`,sourceUrl:`https://archive.org/details/${slug}`,licenseUrl:'https://creativecommons.org/publicdomain/mark/1.0/'});
+const publicDomainMovies=[
+pd(900001,'Nosferatu',1922,94,8.0,'nosferatu_202504','Nosferatu.mp4',['Horror','Classic'],'F. W. Murnau’s landmark silent vampire film, available here as a complete Public Domain feature.'),
+pd(900002,"I Don't Want to Be a Man",1918,45,7.2,'i-dont-want-to-be-a-man-1918-by-ernst-lubitsch','I.Don%27t.Want.To.Be.A.Man.1918.1080p.BluRay.x264.AAC-%5BYTS.MX%5D.mp4',['Comedy','Classic'],'Ernst Lubitsch’s playful silent comedy, presented in full from an item marked Public Domain.'),
+pd(900003,'Battling Butler',1926,77,7.1,'battling-butler-1926-by-buster-keaton','Battling.Butler.1926.1080p.BluRay.x264-%5BYTS.AM%5D.mp4',['Comedy','Classic'],'Buster Keaton steps into the boxing ring in this complete silent comedy.')];
+const seeds=[...nigerianSeeds,...globalSeeds],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],img=(p,z='w500')=>p?`${IMG}/${z}${p}`:'',run=m=>`${Math.floor(m/60)}h ${m%60}m`;
+let catalogue=[...seeds.map(normalize),...publicDomainMovies],activeMovie=catalogue[0],toastTimer;
+const saved=new Set(JSON.parse(localStorage.getItem('naijastream-real-list')||'[]').map(Number));
+function normalize(raw){const seed=seeds.find(x=>x.id===Number(raw.id))||raw;return{...seed,...raw,id:Number(raw.id),title:raw.title||raw.original_title||seed.title,year:raw.year||Number(String(raw.release_date||'').slice(0,4))||seed.year,runtime:Number(raw.runtime||seed.runtime),rating:Number(raw.rating||raw.vote_average||seed.rating).toFixed(1),genres:Array.isArray(raw.genres)?raw.genres.map(g=>typeof g==='string'?g:g.name).filter(Boolean):seed.genres,overview:raw.overview||seed.overview,poster:img(raw.poster_path||seed.poster_path),backdrop:img(raw.backdrop_path||seed.backdrop_path,'original'),vidyRoute:`${VIDY}/movie/${raw.id}?color=67F59E`}}
+async function hydrate(){const live=await Promise.all(seeds.map(async seed=>{try{const r=await fetch(`${API}/movie/${seed.id}?append_to_response=videos`);if(!r.ok)throw 0;return normalize(await r.json())}catch{return normalize(seed)}}));catalogue=[...live,...publicDomainMovies];activeMovie=catalogue[0];renderAll()}
+function poster(m){return `<article class="media-card" tabindex="0" data-details="${m.id}" aria-label="${m.title}, ${m.year}"><div class="poster-art"><img src="${m.poster}" alt="${m.title} poster" loading="lazy"><div class="card-top"><span class="quality-chip">${m.fullMovie?'FULL FILM':m.year}</span><button class="save-bubble ${saved.has(m.id)?'saved':''}" data-save="${m.id}" aria-label="Save ${m.title}">${saved.has(m.id)?'✓':'+'}</button></div><span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg></span></div><div class="card-info"><strong>${m.title}</strong><span>${m.region} · ${m.genres.slice(0,2).join(' · ')}</span></div></article>`}
+function landscape(m){return `<article class="landscape-card ${m.fullMovie?'full-film-card':''}" tabindex="0" data-details="${m.id}"><img src="${m.backdrop}" alt="" loading="lazy"><div class="landscape-copy"><div><strong>${m.title}</strong><span>${m.fullMovie?'Full movie':m.year} · ${m.genres.join(' · ')}</span></div><span class="score-chip">${m.fullMovie?'PLAY':m.rating}</span></div></article>`}
+function renderAll(){const ng=catalogue.filter(m=>m.region==='Nigeria'),world=catalogue.filter(m=>m.region==='Global');$('#featured-row').innerHTML=ng.map(poster).join('');$('#full-film-row').innerHTML=catalogue.filter(m=>m.fullMovie).map(landscape).join('');$('#world-row').innerHTML=world.map(poster).join('');$('#crime-row').innerHTML=catalogue.filter(m=>!m.fullMovie&&m.genres.some(g=>['Crime','Action','Thriller','Drama'].includes(g))).slice(0,8).map(landscape).join('');$('#movie-night-row').innerHTML=[...world,...ng].reverse().map(poster).join('');$('#list-count').textContent=saved.size;setHero(activeMovie)}
+function heroTitle(t){const w=t.split(' ');if(w.length<3)return t;const n=Math.ceil(w.length/2);return`${w.slice(0,n).join(' ')}<br>${w.slice(n).join(' ')}`}
+function setHero(m){activeMovie=m;$('#hero').style.setProperty('--hero-image',`url("${m.backdrop}")`);$('#hero-title').innerHTML=heroTitle(m.title);$('#hero-description').textContent=m.overview;$('#hero-meta').innerHTML=[m.year,run(m.runtime),...m.genres.slice(0,2)].map(x=>`<span>${x}</span>`).join('');$('#hero-score').textContent=m.rating;$('#hero-float-title').textContent=m.title;$('#hero-save').textContent=saved.has(m.id)?'✓':'+';$('#hero-play').lastChild.textContent=m.fullMovie?'Play full movie':'Watch trailer'}
+const get=id=>catalogue.find(m=>m.id===Number(id));
+function details(m){if(!m)return;activeMovie=m;$('#detail-backdrop').style.backgroundImage=`url("${m.backdrop}")`;$('#detail-title').textContent=m.title;$('#detail-meta').innerHTML=[m.region,m.year,run(m.runtime),...m.genres,`★ ${m.rating}`].map(x=>`<span>${x}</span>`).join('');$('#detail-overview').textContent=m.overview;$('#detail-play').dataset.play=m.id;$('#detail-play').textContent=m.fullMovie?'Play full movie':'Watch trailer';$('#detail-save').dataset.save=m.id;$('#detail-save').textContent=saved.has(m.id)?'✓ In My List':'+ My List';$('#detail-source').textContent=m.fullMovie?'Full feature · Public Domain marked':'Verified movie metadata';$('#provider-title').textContent=m.fullMovie?'Full playback is available now.':'Trailer available · full film needs licensing.';$('#provider-copy').textContent=m.fullMovie?'Streamed from the Internet Archive source linked in the player.':'Commercial playback stays disabled until distribution rights are documented.';$('#provider-note').classList.toggle('cleared',!!m.fullMovie);$('#detail-dialog').dataset.vidyRoute=m.vidyRoute||'';show($('#detail-dialog'))}
+function trailer(m){if(!m?.trailer)return toast('No official trailer is available for this title yet.');close($('#detail-dialog'));$('#trailer-frame').src=`https://www.youtube-nocookie.com/embed/${m.trailer}?autoplay=1&rel=0&modestbranding=1`;$('#trailer-title').textContent=m.title;show($('#trailer-dialog'))}
+function closeTrailer(){$('#trailer-frame').src='about:blank';close($('#trailer-dialog'))}
+function full(m){close($('#detail-dialog'));const p=$('#full-player');p.src=m.fullMovie;p.poster=m.backdrop;p.dataset.movie=m.id;$('#player-title').textContent=m.title;$('#player-source').href=m.sourceUrl;p.onloadedmetadata=()=>{const n=Number(localStorage.getItem(`naijastream-progress-${m.id}`)||0);if(n>10&&n<p.duration-20)p.currentTime=n};show($('#player-dialog'));p.play().catch(()=>{})}
+function closePlayer(){const p=$('#full-player');if(p.dataset.movie)localStorage.setItem(`naijastream-progress-${p.dataset.movie}`,String(p.currentTime||0));p.pause();p.removeAttribute('src');p.load();close($('#player-dialog'))}
+const play=m=>m?.fullMovie?full(m):trailer(m);
+function toggle(m){if(!m)return;if(saved.has(m.id)){saved.delete(m.id);toast(`${m.title} removed from My List`)}else{saved.add(m.id);toast(`${m.title} added to My List`)}localStorage.setItem('naijastream-real-list',JSON.stringify([...saved]));renderAll();if($('#detail-dialog').open&&activeMovie.id===m.id)$('#detail-save').textContent=saved.has(m.id)?'✓ In My List':'+ My List'}
+function results(items){$('#search-results').innerHTML=items.map(m=>`<button class="search-result" data-details="${m.id}"><img src="${m.poster}" alt=""><span><b>${m.title}</b><span>${m.fullMovie?'Full movie · ':''}${m.region} · ${m.year}</span></span></button>`).join('')}
+function search(mode='search'){$('#search-input').value='';if(mode==='list'){const x=catalogue.filter(m=>saved.has(m.id));$('#search-summary').textContent=x.length?`${x.length} saved title${x.length===1?'':'s'}`:'My List is empty.';results(x)}else{$('#search-summary').textContent='Search Nigerian, African, international and full-length classics.';$('#search-results').innerHTML=''}show($('#search-dialog'));if(mode==='search')setTimeout(()=>$('#search-input').focus(),80)}
+const norm=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function runSearch(q){const t=norm(q.trim());if(!t){$('#search-summary').textContent='Search every shelf.';$('#search-results').innerHTML='';return}const x=catalogue.filter(m=>norm([m.title,m.region,m.year,...m.genres].join(' ')).includes(t));$('#search-summary').textContent=`${x.length} result${x.length===1?'':'s'} for “${q.trim()}”`;results(x)}
+function view(v){$$('[data-view-panel]').forEach(p=>p.hidden=p.dataset.viewPanel!==v);$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#hero').hidden=v!=='home';scrollTo({top:0,behavior:'smooth'})}
+function show(d){d.showModal();document.body.classList.add('modal-open')}function close(d){if(d.open)d.close();if(!$('dialog[open]'))document.body.classList.remove('modal-open')}
+function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2300)}
+const legalCopy={terms:`<span class="kicker">Prototype terms</span><h2>Terms of use</h2><p>This private prototype provides official trailers and complete classics from Internet Archive items marked Public Domain. The brand remains a working name.</p><h3>Commercial titles</h3><p>Commercial films will play in full only after territory, term, device and monetization rights are verified with an authorized producer or distributor.</p><h3>Open titles</h3><p>Each full-film player links to its source record. Rights concerns can be reported for prompt investigation and removal.</p>`,privacy:`<span class="kicker">Prototype privacy</span><h2>Privacy notice</h2><p>This demo stores My List choices and playback position in your browser. It does not create accounts or collect payment details.</p>`,rights:`<span class="kicker">Rights first</span><h2>Rights and licensing</h2><p>Full playback is enabled only for classics whose source record is marked Public Domain. Commercial titles currently open official trailers only.</p><h3>Provider integration</h3><p>Vidy routes are mapped for engineering evaluation, but a reachable player does not grant redistribution rights. Commercial playback requires documented authorization.</p><h3>Notices</h3><p>Authorized owners may identify a work, provide evidence of authority and request prompt investigation or removal.</p>`};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-save]');if(s){e.stopPropagation();toggle(get(s.dataset.save));return}const d=e.target.closest('[data-details]');if(d){details(get(d.dataset.details));return}const v=e.target.closest('[data-view]');if(v){view(v.dataset.view);return}const sc=e.target.closest('[data-scroll]');if(sc){view('home');setTimeout(()=>document.getElementById(sc.dataset.scroll)?.scrollIntoView({behavior:'smooth'}),60);return}const c=e.target.closest('[data-close]');if(c){close(document.getElementById(c.dataset.close));return}const l=e.target.closest('[data-legal]');if(l){$('#legal-content').innerHTML=legalCopy[l.dataset.legal];show($('#legal-dialog'))}});
+document.addEventListener('keydown',e=>{const c=e.target.closest('[data-details]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();details(get(c.dataset.details))}if(e.key==='Escape'&&$('#trailer-dialog').open)closeTrailer();if(e.key==='Escape'&&$('#player-dialog').open)closePlayer()});
+$('#hero-play').onclick=()=>play(activeMovie);$('#hero-info').onclick=()=>details(activeMovie);$('#hero-save').onclick=()=>toggle(activeMovie);$('#detail-play').onclick=()=>play(get($('#detail-play').dataset.play));$('#trailer-close').onclick=closeTrailer;$('#player-close').onclick=closePlayer;$('#search-open').onclick=()=>search();$('#list-open').onclick=()=>search('list');$('#search-input').oninput=e=>runSearch(e.target.value);$('#partner-open').onclick=()=>show($('#partner-dialog'));$('#sports-partner').onclick=()=>show($('#partner-dialog'));
+$('#full-player').ontimeupdate=e=>{const id=e.target.dataset.movie;if(id&&Math.floor(e.target.currentTime)%10===0)localStorage.setItem(`naijastream-progress-${id}`,String(e.target.currentTime))};$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d===$('#trailer-dialog')?closeTrailer():d===$('#player-dialog')?closePlayer():close(d)}));addEventListener('scroll',()=>$('#topbar').classList.toggle('scrolled',scrollY>24),{passive:true});renderAll();hydrate();
