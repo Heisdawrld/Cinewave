@@ -1,234 +1,117 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="NaijaStream is a private product prototype for licensed Nigerian films, series and live entertainment."
-    />
-    <meta name="theme-color" content="#07110d" />
-    <title>NaijaStream — Nigerian stories, everywhere</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="site-header">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07140f">
+  <meta name="description" content="A premium discovery experience for Nigerian cinema.">
+  <title>NaijaStream — Nigerian cinema, beautifully discovered</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-one"></span><span class="orb orb-two"></span><span class="orb orb-three"></span><span class="grain"></span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <nav class="liquid-nav" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="NaijaStream home">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span>Naija<span>Stream</span></span>
+        <span class="brand-glyph"><i></i><i></i></span>
+        <span class="brand-name">Naija<span>Stream</span></span>
+        <span class="working-chip">Working name</span>
       </a>
-
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <button class="nav-link is-active" data-view="home">Home</button>
-        <button class="nav-link" data-view="films">Films</button>
-        <button class="nav-link" data-view="series">Series</button>
-        <button class="nav-link" data-view="sports">Live sports</button>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-button" id="search-toggle" aria-label="Search titles" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-        </button>
-        <button class="list-button" id="my-list-button">
-          <span aria-hidden="true">+</span> My list <b id="list-count">0</b>
-        </button>
-        <button class="avatar-button" aria-label="Open profile menu">AD</button>
+      <div class="nav-links" role="list">
+        <button class="nav-link active" type="button" data-view="home">Home</button>
+        <button class="nav-link" type="button" data-scroll="catalogue">Movies</button>
+        <button class="nav-link" type="button" data-scroll="collections">Collections</button>
+        <button class="nav-link" type="button" data-view="live">Live</button>
       </div>
-
-      <form class="search-panel" id="search-panel" role="search" hidden>
-        <label for="search-input">Find a film or series</label>
-        <div>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-          <input id="search-input" type="search" placeholder="Try “Lagos”, “romance” or “drama”" autocomplete="off" />
-          <button type="button" id="search-close">Close</button>
-        </div>
-      </form>
-    </header>
-
-    <main id="main">
-      <section class="hero" id="home" aria-labelledby="hero-title">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> NaijaStream original · Demo catalogue</p>
-          <h1 id="hero-title">Lagos<br /><em>After Dark</em></h1>
-          <div class="hero-meta" aria-label="Title information">
-            <span class="match">98% match</span>
-            <span>2026</span>
-            <span class="rating">16+</span>
-            <span>1h 48m</span>
-            <span>Crime · Drama</span>
-          </div>
-          <p class="hero-description">
-            A night-shift photographer captures the wrong moment on Third Mainland Bridge and has until sunrise to decide which truth Lagos will wake up to.
-          </p>
-          <div class="hero-actions">
-            <button class="primary-button" data-play="lagos-after-dark">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
-              Play demo
-            </button>
-            <button class="secondary-button" data-details="lagos-after-dark">
-              <span aria-hidden="true">i</span> More info
-            </button>
-          </div>
-          <p class="demo-note">Original prototype artwork · Open demo footage · No real film rights implied</p>
-        </div>
-
-        <div class="hero-art" aria-label="Original artwork for Lagos After Dark">
-          <div class="hero-poster atlas atlas-1"></div>
-          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="hero-credit"><span>Featured</span><strong>Made in Nigeria</strong></div>
-        </div>
-      </section>
-
-      <section class="content-shell" id="catalogue-view">
-        <div class="status-strip" aria-label="Prototype status">
-          <div><span class="status-dot online"></span><strong>Product demo</strong><small>Catalogue and player active</small></div>
-          <div><span class="status-dot pending"></span><strong>Rights feed</strong><small>Licensed titles required</small></div>
-          <div><span class="status-dot pending"></span><strong>Live sports</strong><small>Provider not connected</small></div>
-        </div>
-
-        <section class="catalogue-section" data-section="home films series">
-          <div class="section-heading">
-            <div><p>Curated for launch</p><h2>Trending in Nigeria</h2></div>
-            <button class="text-button" data-view="films">Browse all</button>
-          </div>
-          <div class="media-row" id="trending-row"></div>
-        </section>
-
-        <section class="catalogue-section continue-section" id="continue-section" data-section="home" hidden>
-          <div class="section-heading">
-            <div><p>Pick up where you stopped</p><h2>Continue watching</h2></div>
-          </div>
-          <div class="media-row" id="continue-row"></div>
-        </section>
-
-        <section class="catalogue-section" data-section="home series">
-          <div class="section-heading">
-            <div><p>Binge-worthy stories</p><h2>Nigerian series</h2></div>
-            <button class="text-button" data-view="series">See series</button>
-          </div>
-          <div class="media-row" id="series-row"></div>
-        </section>
-
-        <section class="catalogue-section" data-section="home films">
-          <div class="section-heading">
-            <div><p>Fresh from across the country</p><h2>New voices</h2></div>
-            <button class="text-button" data-open-creator>Submit your film</button>
-          </div>
-          <div class="media-row" id="voices-row"></div>
-        </section>
-
-        <section class="sports-view" id="sports-view" data-section="sports" hidden>
-          <div class="sports-hero">
-            <div>
-              <p class="eyebrow"><span></span> Live sports infrastructure</p>
-              <h2>The stadium,<br /><em>wherever you are.</em></h2>
-              <p>
-                The sports experience is designed and ready for a licensed live HLS feed. Vidy currently exposes no sports endpoint, so no unauthorized match stream is connected.
-              </p>
-              <button class="primary-button" data-open-creator>Partner as a rights holder</button>
-            </div>
-            <div class="pitch-card" aria-label="Live sports feed status">
-              <div class="pitch-lines"><i></i><i></i><i></i></div>
-              <div class="scoreboard"><small>Feed status</small><strong>Awaiting provider</strong><span>Secure playback adapter ready</span></div>
-            </div>
-          </div>
-          <div class="section-heading sports-heading">
-            <div><p>Programming slots</p><h2>Live and upcoming</h2></div>
-          </div>
-          <div class="fixture-grid">
-            <article><span>LIVE SLOT</span><h3>Premier football</h3><p>League rights feed required</p><button disabled>Not connected</button></article>
-            <article><span>WEEKEND</span><h3>Naija grassroots</h3><p>Club and tournament partnerships</p><button data-open-creator>Become a partner</button></article>
-            <article><span>ON DEMAND</span><h3>Match replays</h3><p>Available after rights clearance</p><button disabled>Coming soon</button></article>
-          </div>
-        </section>
-
-        <section class="search-results" id="search-results" hidden>
-          <div class="section-heading">
-            <div><p id="search-summary">Search</p><h2>Results</h2></div>
-          </div>
-          <div class="media-row wrap" id="search-row"></div>
-          <p class="empty-state" id="search-empty" hidden>No matching demo titles. Try another word.</p>
-        </section>
-
-        <section class="creator-banner">
-          <div>
-            <p>For filmmakers, studios and sports-rights owners</p>
-            <h2>Bring your audience. Keep your ownership.</h2>
-          </div>
-          <button class="secondary-button" data-open-creator>Join the founding catalogue</button>
-        </section>
-      </section>
-    </main>
-
-    <footer>
-      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>Naija<span>Stream</span></span></a>
-      <p>Private product prototype. All displayed titles and artwork are fictional demonstration material.</p>
-      <nav aria-label="Legal">
-        <button data-legal="terms">Terms</button>
-        <button data-legal="privacy">Privacy</button>
-        <button data-legal="rights">Rights & takedowns</button>
-      </nav>
-    </footer>
-
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <button class="is-active" data-view="home"><span>⌂</span>Home</button>
-      <button data-view="films"><span>▶</span>Films</button>
-      <button data-view="series"><span>▤</span>Series</button>
-      <button data-view="sports"><span>●</span>Live</button>
+      <div class="nav-actions">
+        <button class="round-control" id="search-open" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.7a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></button>
+        <button class="list-control" id="list-open" type="button" aria-label="Open My List"><span>My List</span><b id="list-count">0</b></button>
+        <button class="avatar" type="button" aria-label="Profile">NS</button>
+      </div>
     </nav>
+  </header>
 
-    <dialog class="media-dialog" id="details-dialog">
-      <button class="dialog-close" data-close-dialog aria-label="Close details">×</button>
-      <div class="dialog-backdrop atlas" id="dialog-art"></div>
-      <div class="dialog-content">
-        <p class="eyebrow"><span></span> Fictional demo title</p>
-        <h2 id="dialog-title"></h2>
-        <div class="hero-meta" id="dialog-meta"></div>
-        <p id="dialog-description"></p>
-        <div class="dialog-actions">
-          <button class="primary-button" id="dialog-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>Play demo</button>
-          <button class="secondary-button" id="dialog-list">+ My list</button>
+  <main id="home">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div><div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-content shell">
+        <div class="hero-copy">
+          <div class="eyebrow glass-pill"><span class="live-dot"></span>Nigerian cinema · Curated daily</div>
+          <h1 id="hero-title">A Tribe<br>Called Judah</h1>
+          <p id="hero-description">Five brothers. One impossible plan. A family story with the pulse of Lagos.</p>
+          <div class="hero-meta" id="hero-meta"><span>2023</span><span>2h 14m</span><span>Comedy</span><span>Crime</span></div>
+          <div class="hero-actions">
+            <button class="primary-action bubble-button" id="hero-play" type="button"><span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg></span>Watch trailer</button>
+            <button class="secondary-action bubble-button" id="hero-info" type="button"><span class="info-icon">i</span>Details</button>
+          </div>
         </div>
-        <dl><div><dt>Cast</dt><dd>Prototype performers</dd></div><div><dt>Audio</dt><dd>English · Pidgin · Indigenous languages</dd></div><div><dt>Rights</dt><dd>Demo only — no commercial film rights claimed</dd></div></dl>
+        <aside class="hero-float glass-panel" aria-label="Featured movie snapshot">
+          <div class="float-top"><span>Tonight's feature</span><span class="source-badge">Live metadata</span></div>
+          <div class="rating-ring"><strong id="hero-score">9.1</strong><small>TMDB</small></div>
+          <div class="float-copy"><b id="hero-float-title">A Tribe Called Judah</b><span>Selected for Nigeria</span></div>
+          <button class="mini-bubble" id="hero-save" type="button" aria-label="Add featured movie to My List">+</button>
+        </aside>
       </div>
-    </dialog>
-
-    <dialog class="player-dialog" id="player-dialog">
-      <button class="player-close" data-close-player aria-label="Close player">×</button>
-      <div class="player-stage">
-        <video id="video-player" controls playsinline preload="metadata" crossorigin="anonymous"></video>
-        <div class="player-loading" id="player-loading"><span></span>Preparing licensed demo source…</div>
+      <div class="hero-dock glass-panel shell" aria-label="Service highlights">
+        <div><span class="dock-icon">4K</span><p><b>Cinema clarity</b><small>Built for every screen</small></p></div>
+        <div><span class="dock-icon"><i class="signal"></i></span><p><b>Data-aware</b><small>Adaptive playback ready</small></p></div>
+        <div><span class="dock-icon">NG</span><p><b>Made for home</b><small>Stories Nigerians love</small></p></div>
+        <div class="dock-provider"><span></span><p><b>Provider layer ready</b><small>Distribution rights pending</small></p></div>
       </div>
-      <div class="player-info">
-        <div><p>Now playing · Open demo footage</p><h2 id="player-title"></h2></div>
-        <span>Provider: Demo MP4</span>
+    </section>
+
+    <section class="content-view shell" id="catalogue" data-view-panel="home">
+      <div class="section-heading"><div><span class="kicker">Right now</span><h2>Nollywood, in focus</h2></div><button class="text-button" type="button" data-show-all="featured">View all</button></div>
+      <div class="poster-rail" id="featured-row" aria-live="polite"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+
+      <section class="feature-band glass-panel" id="collections">
+        <div class="feature-band-copy"><span class="kicker">A new kind of shelf</span><h2>Stories that feel<br>like where we live.</h2><p>Not a copy of somebody else’s homepage. Collections built around Lagos nights, family tables, epic worlds, and Nigerian humour.</p><button class="secondary-action bubble-button" type="button" data-scroll="crime-row">Explore the collection</button></div>
+        <div class="bubble-stack" aria-hidden="true"><div class="art-bubble bubble-a"></div><div class="art-bubble bubble-b"></div><div class="art-bubble bubble-c"></div><span class="floating-tag tag-a">Lagos stories</span><span class="floating-tag tag-b">Epic worlds</span></div>
+      </section>
+
+      <div class="section-heading compact"><div><span class="kicker">Pulse up</span><h2>Crime, power & consequence</h2></div></div>
+      <div class="landscape-rail" id="crime-row" aria-live="polite"></div>
+      <div class="section-heading compact"><div><span class="kicker">Gather everyone</span><h2>Made for movie night</h2></div></div>
+      <div class="poster-rail" id="movie-night-row" aria-live="polite"></div>
+
+      <section class="rights-card glass-panel">
+        <div class="rights-mark"><span></span><span></span><span></span></div>
+        <div><span class="kicker">Built to scale correctly</span><h2>Creators, producers and distributors belong at the centre.</h2><p>The production service will onboard titles through clear distribution agreements, territory rules and transparent reporting—not anonymous uploads.</p></div>
+        <button class="primary-action bubble-button" id="partner-open" type="button">Partner with us</button>
+      </section>
+    </section>
+
+    <section class="live-view shell" id="live-view" data-view-panel="live" hidden>
+      <div class="sports-stage glass-panel">
+        <div class="sports-copy"><span class="eyebrow glass-pill"><span class="live-dot amber"></span>Live infrastructure</span><h1>Football deserves<br>its own theatre.</h1><p>The match-day experience is designed. A production feed will go live only through an authorized sports-rights provider; Vidy currently exposes no football route.</p><button class="primary-action bubble-button" type="button" id="sports-partner">Sports rights partnership</button></div>
+        <div class="sports-orbit" aria-hidden="true"><div class="football-bubble"><span class="pitch-lines"></span><b>LIVE</b></div><div class="score-bubble"><small>FEED STATUS</small><strong>Awaiting provider</strong><span>Secure adapter ready</span></div><div class="orbit-ring"></div></div>
       </div>
-    </dialog>
+    </section>
+  </main>
 
-    <dialog class="legal-dialog" id="legal-dialog">
-      <button class="dialog-close" data-close-legal aria-label="Close legal information">×</button>
-      <article id="legal-content"></article>
-    </dialog>
+  <footer class="site-footer shell">
+    <div><a class="brand footer-brand" href="#home"><span class="brand-glyph"><i></i><i></i></span><span class="brand-name">Naija<span>Stream</span></span></a><p>A private product prototype for a premium Nigerian streaming service.</p></div>
+    <div class="footer-links"><button type="button" data-legal="terms">Terms</button><button type="button" data-legal="privacy">Privacy</button><button type="button" data-legal="rights">Rights & licensing</button></div>
+    <p class="attribution">Movie metadata and imagery: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Trailer playback is provided by YouTube.</p>
+  </footer>
 
-    <dialog class="creator-dialog" id="creator-dialog">
-      <button class="dialog-close" data-close-creator aria-label="Close partnership information">×</button>
-      <article>
-        <p class="eyebrow"><span></span> Founding catalogue</p>
-        <h2>Partner with NaijaStream</h2>
-        <p>We are preparing onboarding for filmmakers, studios, tournament organizers and authorized distributors.</p>
-        <ul>
-          <li>You retain ownership of your content.</li>
-          <li>Territory, term and monetization are agreed in writing.</li>
-          <li>Playback begins only after rights verification.</li>
-          <li>Transparent reporting and takedown controls are built in.</li>
-        </ul>
-        <div class="prototype-contact">Partnership form will be connected after the product name and business email are confirmed.</div>
-      </article>
-    </dialog>
+  <dialog class="glass-dialog search-dialog" id="search-dialog"><div class="dialog-glow" aria-hidden="true"></div><button class="dialog-close round-control" type="button" data-close="search-dialog" aria-label="Close search">×</button><span class="kicker">Find your next story</span><h2>Search Nigerian cinema</h2><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3m2.3-5.7a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="search-input" type="search" placeholder="Title, genre, year…" autocomplete="off"></label><p class="search-summary" id="search-summary">Start typing to search the live catalogue.</p><div class="search-results" id="search-results"></div></dialog>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="./app.js" defer></script>
-  </body>
+  <dialog class="glass-dialog detail-dialog" id="detail-dialog"><button class="dialog-close round-control" type="button" data-close="detail-dialog" aria-label="Close details">×</button><div class="detail-backdrop" id="detail-backdrop"></div><div class="detail-body"><span class="source-badge">Verified movie metadata</span><h2 id="detail-title"></h2><div class="detail-meta" id="detail-meta"></div><p id="detail-overview"></p><div class="detail-actions"><button class="primary-action bubble-button" id="detail-trailer" type="button">Watch trailer</button><button class="secondary-action bubble-button" id="detail-save" type="button">+ My List</button></div><div class="provider-note"><span></span><p><b>Full-film provider is not switched on.</b><small>The Vidy route is technically mapped, but commercial playback requires distribution clearance before launch.</small></p></div></div></dialog>
+
+  <dialog class="trailer-dialog" id="trailer-dialog"><button class="dialog-close round-control" type="button" id="trailer-close" aria-label="Close trailer">×</button><div class="trailer-frame"><iframe id="trailer-frame" title="Official trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="trailer-caption"><span>Official trailer preview</span><strong id="trailer-title"></strong></div></dialog>
+
+  <dialog class="glass-dialog legal-dialog" id="legal-dialog"><button class="dialog-close round-control" type="button" data-close="legal-dialog" aria-label="Close">×</button><div id="legal-content"></div></dialog>
+  <dialog class="glass-dialog partner-dialog" id="partner-dialog"><button class="dialog-close round-control" type="button" data-close="partner-dialog" aria-label="Close">×</button><span class="kicker">Partnership desk</span><h2>Put Nigerian stories in front of the world.</h2><p>This private prototype is preparing for conversations with producers, distributors, cinemas and sports-rights holders.</p><div class="partner-grid"><div><b>Film & series</b><span>Territory-based licensing and premieres</span></div><div><b>Live sports</b><span>Authorized feeds and match-day programming</span></div><div><b>Originals</b><span>Co-productions built for Nigerian audiences</span></div></div><p class="small-note">A verified business contact and rights-submission workflow will replace this prototype panel before launch.</p></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
 </html>

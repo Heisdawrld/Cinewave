@@ -1,18 +1,20 @@
 # NaijaStream MVP
 
-Private, static product prototype for a Nigerian film, series and live-entertainment streaming service.
+Private, static product prototype for a premium Nigerian film and live-entertainment streaming service. `NaijaStream` remains a working title because current brand research found active third-party use.
 
 ## Current scope
 
-- Responsive home, films, series and live-sports views
-- Fictional demo catalogue with original generated artwork
-- Search, watchlist and continue-watching stored in browser local storage
-- Provider-neutral playback adapter using open demo footage
+- Responsive movie discovery and live-sports views
+- Transparent liquid-glass interface with layered bubbles and adaptive layouts
+- Eight real Nollywood titles loaded from the same metadata service used by Vidy's movie page
+- Official trailer playback through YouTube's privacy-enhanced embed
+- Search and watchlist stored in browser local storage
+- Vidy-compatible full-film adapter mapped but disabled pending distribution clearance
 - Rights-holder partnership and prototype legal surfaces
 - Live-sports provider slot, intentionally disconnected until a licensed feed is selected
 
 ## Content status
 
-All catalogue titles are fictional. The poster artwork was generated specifically for this prototype. Playback uses the MDN CC0 flower video, bundled locally at `dist/assets/demo.mp4`, and does not represent the fictional titles.
+The catalogue contains real movies and uses TMDB metadata and imagery with attribution in the interface. The client requests title data from `https://db.wecollege.net/3`, the metadata base URL currently embedded in Vidy's movie bundle, and falls back to a verified local snapshot if that service is unavailable.
 
-Vidy is not connected. Its current public application exposes movie, TV and anime routes but no public football/live-sports route, commercial licence, service agreement or stable API contract.
+Vidy documents movie, TV and anime player routes but explicitly provides no catalogue. Full-film commercial playback is not enabled in this prototype because technical availability is not evidence of distribution rights. Vidy also exposes no current public football/live-sports route.
