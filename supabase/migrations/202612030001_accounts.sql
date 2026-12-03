@@ -47,7 +47,9 @@ create policy own_progress on public.playback_progress for all to authenticated
 revoke all on public.profiles, public.taste_preferences, public.watchlist, public.playback_progress from anon;
 grant select, insert, update, delete on public.profiles, public.taste_preferences, public.watchlist, public.playback_progress to authenticated;
 
-create function public.initialize_viewer() returns trigger
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create function private.initialize_viewer() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   insert into public.profiles(id) values (new.id);
@@ -55,9 +57,9 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.initialize_viewer() from public, anon, authenticated;
+revoke all on function private.initialize_viewer() from public, anon, authenticated;
 create trigger on_viewer_created after insert on auth.users
-for each row execute function public.initialize_viewer();
+for each row execute function private.initialize_viewer();
 
 -- Include existing auth users if the project already has accounts.
 insert into public.profiles(id) select id from auth.users on conflict do nothing;
