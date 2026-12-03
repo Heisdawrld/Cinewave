@@ -1,9 +1,10 @@
-const CACHE = "cinevyne-shell-v16";
+const CACHE = "cinevyne-shell-v17";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./account.bundle.js",
   "./motion.bundle.js",
   "./manifest.webmanifest",
   "./offline.html",
@@ -35,9 +36,6 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request)),
-    );
     return;
   }
   if (event.request.mode === "navigate") {

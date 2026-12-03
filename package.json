@@ -4,6 +4,7 @@
   "description": "CINEVYNE streaming web app",
   "main": "server.js",
   "scripts": {
+    "build:account": "esbuild dist/account.js --bundle --format=iife --target=es2020 --minify --outfile=dist/account.bundle.js",
     "build:motion": "esbuild dist/motion.js --bundle --format=iife --target=es2020 --minify --outfile=dist/motion.bundle.js",
     "start": "node server.js"
   },
@@ -22,5 +23,8 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "motion": "14.14.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
   }
 }

@@ -1,6 +1,10 @@
 const API = "https://db.wecollege.net/3",
   IMG = "https://image.tmdb.org/t/p",
   VIDY = "https://www.vidy.st";
+let accountActive = false;
+function readStoredArray(key) {
+  try { const value=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(value)?value:[]; } catch { return []; }
+}
 const make = (
   id,
   region,
@@ -325,7 +329,7 @@ const seeds = [...nigerianSeeds, ...globalSeeds],
   runtime = (m) =>
     `${Math.floor((Number(m) || 110) / 60)}h ${(Number(m) || 110) % 60}m`;
 const saved = new Set(
-  JSON.parse(localStorage.getItem("naijastream-list") || "[]").map(Number),
+  readStoredArray("naijastream-list").map(Number),
 );
 let catalogue = [...seeds.map(normalize), ...classics],
   activeMovie = catalogue.find((m) => m.id === 693134),
@@ -384,7 +388,7 @@ function normalize(raw) {
       "original",
     ),
     trailer: raw.trailer || seed.trailer || trailerFrom(raw),
-    vidyRoute: `${VIDY}/movie/${raw.id}?color=CFC9E7`,
+    vidyRoute: `${VIDY}/movie/${raw.id}?color=CFC9E7&autoplay=true`,
   };
 }
 const byId = (id) => catalogue.find((m) => m.id === Number(id));
@@ -411,7 +415,15 @@ const tasteOptions = [
   "Action", "Comedy", "Drama", "Romance", "Animation", "Science Fiction",
   "Horror", "Family", "Documentary", "Crime",
 ];
-let tastes = new Set(JSON.parse(localStorage.getItem("cinevyne-tastes") || "[]"));
+let tastes = new Set(readStoredArray("cinevyne-tastes"));
+addEventListener('account:data', event => {
+  accountActive = Boolean(event.detail);
+  saved.clear();
+  (event.detail?.saved || readStoredArray('naijastream-list')).forEach(id=>saved.add(Number(id)));
+  tastes = new Set(event.detail?.tastes || readStoredArray('cinevyne-tastes'));
+  renderAll();
+});
+addEventListener('account:notice', event => toast(event.detail));
 function personalizedMovies(fallback) {
   if (!tastes.size) return fallback;
   return [...catalogue]
@@ -736,7 +748,8 @@ function toggle(m) {
     saved.add(m.id);
     toast(`${m.title} added to your watchlist`);
   }
-  localStorage.setItem("naijastream-list", JSON.stringify([...saved]));
+  if (!accountActive) localStorage.setItem("naijastream-list", JSON.stringify([...saved]));
+  window.cinevyneAccount?.saveMovie(m.id, saved.has(m.id));
   renderAll();
   updateSaveButtons(m);
 }
@@ -831,7 +844,7 @@ function toast(message) {
 }
 async function fetchMovies(path) {
   try {
-    const r = await fetch(`${API}${path}`);
+    const r = await fetch(`${API}${path}`, {signal: AbortSignal.timeout(12000)});
     if (!r.ok) throw new Error();
     const data = await r.json();
     return (data.results || [])
@@ -847,7 +860,7 @@ async function hydrate() {
       seeds.map(async (seed) => {
         try {
           const r = await fetch(
-            `${API}/movie/${seed.id}?append_to_response=videos`,
+            `${API}/movie/${seed.id}?append_to_response=videos`, {signal: AbortSignal.timeout(12000)},
           );
           if (!r.ok) throw new Error();
           return normalize(await r.json());
@@ -889,7 +902,7 @@ async function hydrate() {
 }
 const legal = {
   terms: `<p class="select-label">TERMS OF USE</p><h2>Simple, clear viewing terms</h2><p>CINEVYNE is a private product prototype. Content availability can change by title, territory and provider. Do not copy, redistribute, record or publicly exhibit streams unless you hold the necessary rights.</p><h3>Availability</h3><p>A title may be unavailable, delayed or replaced by an official trailer. Features and catalogue selections may change as the service develops.</p><h3>Notices</h3><p>Rights holders can submit a title, proof of authority and the requested action for prompt review.</p>`,
-  privacy: `<p class="select-label">PRIVACY</p><h2>Your viewing stays simple</h2><p>This prototype keeps your watchlist, recent titles and playback position in your browser. It does not create an account, collect payment details or sell a viewing profile.</p><h3>Playback</h3><p>When you press play, the selected playback service receives the technical information needed to deliver the video.</p>`,
+  privacy: `<p class="select-label">PRIVACY</p><h2>Your account and viewing</h2><p>When you create an account, Supabase stores your email and securely manages authentication. Your saved movies and genre preferences sync to your account. Guest preferences, recent titles and playback positions remain on this device. We do not collect payment details.</p><h3>Playback</h3><p>When you press play, the selected playback service receives the technical information needed to deliver the video.</p>`,
   rights: `<p class="select-label">RIGHTS</p><h2>Respect for creators</h2><p>Titles are presented through supported playback integrations or source records identified for full public viewing. Availability remains subject to applicable distribution rights and provider conditions.</p><h3>Request a review</h3><p>If you own or represent a work shown here, identify the title, your authority and the action requested. A production contact channel will be added before public launch.</p>`,
 };
 
@@ -1004,16 +1017,17 @@ $("#player-fullscreen").onclick = async () => {
 $("#preview-fallback").onclick = () =>
   streamMovie && play(streamMovie, { trailer: true });
 $("#search-open").onclick = () => showSearch();
-$("#profile-button").onclick = openTastes;
+$("#profile-button").onclick = () => window.cinevyneAccount?.open();
 $("#tune-tastes").onclick = openTastes;
 $("#mobile-home").onclick = () => {
   closeDetails();
   scrollTo({ top: 0, behavior: "smooth" });
 };
 $("#mobile-search").onclick = () => showSearch();
-$("#mobile-profile").onclick = openTastes;
+$("#mobile-profile").onclick = () => window.cinevyneAccount?.open();
 $("#save-tastes").onclick = () => {
-  localStorage.setItem("cinevyne-tastes", JSON.stringify([...tastes]));
+  if (!accountActive) localStorage.setItem("cinevyne-tastes", JSON.stringify([...tastes]));
+  window.cinevyneAccount?.saveTastes([...tastes]);
   closeDialog($("#taste-dialog"));
   renderAll();
   toast(tastes.size ? "Your For You shelf is now personalized" : "Showing popular picks for now");

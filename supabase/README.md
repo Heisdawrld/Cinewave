@@ -14,7 +14,11 @@ Verification: Supabase security advisors returned no findings. A rolled-back
 two-user SQL test verified watchlist isolation and rejected a cross-user insert.
 The test left no users or movie records behind.
 
-Frontend authentication and cloud synchronization are not connected yet.
-Before enabling public signup, configure the production Auth site/redirect URL
-and email delivery, then test signup, confirmation, login, recovery and logout.
+Frontend email/password signup, login, logout and recovery are implemented in
+dist/account.js. Watchlists and genre preferences sync after login. A temporary
+confirmed test account successfully signed in and saved/read a watchlist through
+the public client API, then signed out and was removed.
+Before public signup is ready, configure the production Auth site/redirect URL
+as https://cinevyne.netlify.app/ and custom SMTP email delivery. Confirm email
+delivery and recovery end to end; these have not yet been verified.
 Only the project publishable key belongs in the browser, never a secret key.
