@@ -407,6 +407,23 @@ function renderRow(id, items, type) {
 }
 const hasGenre = (movie, ...genres) =>
   genres.some((genre) => movie.genres.includes(genre));
+const tasteOptions = [
+  "Action", "Comedy", "Drama", "Romance", "Animation", "Science Fiction",
+  "Horror", "Family", "Documentary", "Crime",
+];
+let tastes = new Set(JSON.parse(localStorage.getItem("cinevyne-tastes") || "[]"));
+function personalizedMovies(fallback) {
+  if (!tastes.size) return fallback;
+  return [...catalogue]
+    .filter((m) => m.region !== "World classic")
+    .map((m) => ({
+      movie: m,
+      score: m.genres.reduce((total, genre) => total + (tastes.has(genre) ? 100 : 0), 0)
+        + Number(m.rating || 0) * 2 + Math.log1p(Number(m.popularity || 0)),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .map(({ movie }) => movie);
+}
 function collections() {
   const international = catalogue.filter((m) => m.region === "International");
   const nollywood = catalogue.filter((m) => m.region === "Nigeria");
@@ -437,6 +454,7 @@ function collections() {
           ...catalogue.filter((m) => m.id !== activeMovie.id).slice(0, 7),
         ],
     trending,
+    forYou: personalizedMovies(trending),
     international,
     nollywood,
     action,
@@ -452,6 +470,10 @@ function collections() {
 function renderAll() {
   const c = collections();
   renderRow("#continue-row", c.continue.slice(0, 8), "landscape");
+  renderRow("#for-you-row", c.forYou.slice(0, 14), "poster");
+  $("#for-you-copy").textContent = tastes.size
+    ? `Chosen for your ${[...tastes].slice(0, 3).join(", ").toLowerCase()} tastes.`
+    : "Popular picks now; tune your tastes for a more personal mix.";
   renderRow("#trending-row", c.trending.slice(0, 14), "poster");
   renderRow("#international-row", c.international.slice(0, 14), "landscape");
   renderRow("#nollywood-row", c.nollywood.slice(0, 14), "poster");
@@ -867,7 +889,29 @@ const legal = {
   rights: `<p class="select-label">RIGHTS</p><h2>Respect for creators</h2><p>Titles are presented through supported playback integrations or source records identified for full public viewing. Availability remains subject to applicable distribution rights and provider conditions.</p><h3>Request a review</h3><p>If you own or represent a work shown here, identify the title, your authority and the action requested. A production contact channel will be added before public launch.</p>`,
 };
 
+function openTastes() {
+  $("#taste-chips").innerHTML = tasteOptions
+    .map((genre) => `<button class="taste-chip${tastes.has(genre) ? " selected" : ""}" type="button" data-taste="${genre}" aria-pressed="${tastes.has(genre)}">${genre}</button>`)
+    .join("");
+  updateTasteStatus();
+  $("#taste-dialog").showModal();
+  document.body.classList.add("modal-open");
+}
+function updateTasteStatus() {
+  $("#taste-status").textContent = tastes.size
+    ? `${tastes.size} taste${tastes.size === 1 ? "" : "s"} selected.`
+    : "Choose at least one genre.";
+}
+
 document.addEventListener("click", (e) => {
+  const taste = e.target.closest("[data-taste]");
+  if (taste) {
+    tastes.has(taste.dataset.taste) ? tastes.delete(taste.dataset.taste) : tastes.add(taste.dataset.taste);
+    taste.classList.toggle("selected", tastes.has(taste.dataset.taste));
+    taste.setAttribute("aria-pressed", String(tastes.has(taste.dataset.taste)));
+    updateTasteStatus();
+    return;
+  }
   const save = e.target.closest("[data-save]");
   if (save) {
     e.stopPropagation();
@@ -942,6 +986,14 @@ $("#player-close").onclick = closePlayer;
 $("#preview-fallback").onclick = () =>
   streamMovie && play(streamMovie, { trailer: true });
 $("#search-open").onclick = () => showSearch();
+$("#profile-button").onclick = openTastes;
+$("#tune-tastes").onclick = openTastes;
+$("#save-tastes").onclick = () => {
+  localStorage.setItem("cinevyne-tastes", JSON.stringify([...tastes]));
+  closeDialog($("#taste-dialog"));
+  renderAll();
+  toast(tastes.size ? "Your For You shelf is now personalized" : "Showing popular picks for now");
+};
 $("#nav-list").onclick = () => {
   const items = catalogue.filter((m) => saved.has(m.id));
   showSearch(

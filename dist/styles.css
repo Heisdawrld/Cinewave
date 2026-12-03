@@ -14,14 +14,18 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   color: var(--ink);
   background: var(--bg);
   font-family: "DM Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 body.modal-open {
   overflow: hidden;
@@ -30,7 +34,10 @@ button,
 a,
 input {
   font: inherit;
+  touch-action: manipulation;
 }
+button, a { -webkit-tap-highlight-color: transparent; }
+input { font-size: 16px; }
 button {
   color: inherit;
 }
@@ -135,6 +142,11 @@ svg {
 }
 .avatar {
   font-weight: 700;
+}
+.avatar svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.9;
 }
 .hero {
   position: relative;
@@ -675,7 +687,7 @@ dialog::backdrop {
 }
 .glass-dialog {
   width: min(820px, calc(100vw - 28px));
-  max-height: calc(100vh - 30px);
+  max-height: calc(100dvh - 30px);
   padding: 46px;
   border: 1px solid var(--line);
   border-radius: 30px;
@@ -750,6 +762,14 @@ dialog::backdrop {
 .legal-dialog h3 {
   margin: 22px 0 7px;
 }
+.taste-dialog { width: min(690px, calc(100vw - 28px)); }
+.taste-intro { max-width: 560px; color: #b7bac6; line-height: 1.55; }
+.taste-chips { margin: 26px 0 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.taste-chip { padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; color: #d8d8e2; background: rgba(255,255,255,.06); cursor: pointer; }
+.taste-chip.selected { color: #11131d; background: white; border-color: white; box-shadow: 0 10px 30px rgba(255,255,255,.13); }
+.taste-status { color: #969aab; font-size: .82rem; }
+.taste-actions { margin-top: 26px; display: flex; justify-content: flex-end; gap: 10px; }
+.taste-actions .play-button, .taste-actions .watch-button { min-height: 52px; }
 .install-banner {
   position: fixed;
   z-index: 100;
@@ -892,7 +912,7 @@ dialog::backdrop {
 }
 @media (max-width: 640px) {
   .site-header {
-    padding: 17px 18px;
+    padding: max(17px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 17px max(18px, env(safe-area-inset-left));
   }
   .site-header .round-button {
     display: none;
@@ -909,7 +929,7 @@ dialog::backdrop {
     height: 42px;
   }
   .hero {
-    min-height: 770px;
+    min-height: max(700px, 100svh);
   }
   .hero-image {
     background-position: 65% 18%;
@@ -925,7 +945,7 @@ dialog::backdrop {
   }
   .hero-content {
     width: calc(100% - 40px);
-    min-height: 770px;
+    min-height: max(700px, 100svh);
     padding: 250px 0 70px;
     justify-content: flex-end;
   }
@@ -1053,7 +1073,7 @@ dialog::backdrop {
   .detail-content {
     width: calc(100% - 40px);
     padding: 210px 0 65px;
-    min-height: 100vh;
+    min-height: 100dvh;
   }
   .detail-content > h1 {
     font-size: 3.25rem;
@@ -1113,13 +1133,13 @@ dialog::backdrop {
   .player-dialog {
     width: 100vw;
     max-width: none;
-    height: 100vh;
+    height: 100dvh;
     max-height: none;
     border: 0;
     border-radius: 0;
   }
   .player-stage {
-    height: calc(100vh - 62px);
+    height: calc(100dvh - 62px - env(safe-area-inset-bottom));
     aspect-ratio: auto;
     display: grid;
     place-items: center;
@@ -1131,6 +1151,9 @@ dialog::backdrop {
     padding: 35px 20px;
     border-radius: 24px;
   }
+  .taste-dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: max(56px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+  .taste-dialog h2 { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .taste-actions { position: sticky; bottom: 0; padding-top: 16px; background: linear-gradient(0deg, #0d111f 75%, transparent); }
   .search-results {
     grid-template-columns: 1fr;
   }
@@ -1181,7 +1204,7 @@ dialog::backdrop {
 }
 .catalog-dialog {
   width: min(1440px, calc(100vw - 28px));
-  height: min(920px, calc(100vh - 30px));
+  height: min(920px, calc(100dvh - 30px));
   max-height: none;
   padding: 42px;
   overflow: auto;
@@ -1253,7 +1276,7 @@ dialog::backdrop {
 @media (max-width: 640px) {
   .catalog-dialog {
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     max-height: none;
     padding: 24px 16px;
     border: 0;
@@ -1280,4 +1303,18 @@ dialog::backdrop {
   .catalog-grid .card-copy strong {
     font-size: 0.78rem;
   }
+}
+@media (max-width: 359px) {
+  .site-header { padding-left: 12px; padding-right: 12px; }
+  .brand { letter-spacing: .1em; }
+  .hero-content { width: calc(100% - 28px); }
+  .hero h1 { font-size: 2.7rem; }
+  .shelf { width: calc(100% - 24px); }
+  .media-row { margin-right: -12px; }
+  .poster-row { grid-auto-columns: minmax(138px, 48%); }
+  .landscape-row { grid-auto-columns: minmax(228px, 82%); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero, .hero-content { min-height: 620px; }
+  .site-header { position: absolute; }
 }
