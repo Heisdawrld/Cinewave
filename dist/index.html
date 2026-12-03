@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -44,10 +44,11 @@
 
   <dialog class="player-dialog" id="player-dialog"><button class="player-close" id="player-close" type="button" aria-label="Close player">×</button><div class="player-stage"><iframe id="stream-frame" title="Movie player" allow="encrypted-media; autoplay *; fullscreen *; picture-in-picture" allowfullscreen></iframe><video id="native-player" controls playsinline preload="metadata"></video></div><div class="player-caption"><strong id="player-title"></strong><button id="preview-fallback" type="button">Watch trailer</button></div></dialog>
   <dialog class="search-dialog glass-dialog" id="search-dialog"><button class="dialog-close" type="button" data-close="search-dialog">×</button><p class="select-label">FIND YOUR NEXT STORY</p><h2>Search</h2><label class="search-box"><svg viewBox="0 0 24 24"><path d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="search-input" type="search" placeholder="Title, genre or year" autocomplete="off"></label><p class="search-summary" id="search-summary">Search movies from every shelf.</p><div class="search-results" id="search-results"></div></dialog>
+  <dialog class="catalog-dialog glass-dialog" id="catalog-dialog"><button class="dialog-close" type="button" data-close="catalog-dialog">×</button><div class="catalog-dialog-head"><div><p class="select-label">EXPLORE CINEVYNE</p><h2 id="catalog-title">All movies</h2><p class="catalog-count" id="catalog-count"></p></div><label class="catalog-search"><svg viewBox="0 0 24 24"><path d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="catalog-search" type="search" placeholder="Filter this collection" autocomplete="off"></label></div><div class="catalog-grid" id="catalog-grid"></div></dialog>
   <dialog class="glass-dialog legal-dialog" id="legal-dialog"><button class="dialog-close" type="button" data-close="legal-dialog">×</button><div id="legal-content"></div></dialog>
   <div class="install-banner" id="install-banner" hidden><div class="install-icon"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg></div><div><strong>Add CINEVYNE to your home screen</strong><span id="install-copy">Open faster and watch in full-screen app mode.</span></div><button id="install-button" type="button">Install</button><button class="install-dismiss" id="install-dismiss" type="button" aria-label="Dismiss">×</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg></span><span>CINEVYNE</span></a><div><button type="button" data-legal="terms">Terms</button><button type="button" data-legal="privacy">Privacy</button><button type="button" data-legal="rights">Rights</button></div><p>Movie information and imagery provided by TMDB. Availability may vary by title and location.</p></footer>
-  <script src="app.js"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
