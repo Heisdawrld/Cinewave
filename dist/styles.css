@@ -637,9 +637,22 @@ dialog::backdrop {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 24px;
   overflow: hidden;
-  background: #020205;
+  background: #0a0b10;
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.75);
 }
+.cinema-header { min-height: 70px; padding: 20px 76px 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: linear-gradient(110deg, #242033, #111219 60%); }
+.cinema-brand { font-size: .9rem; letter-spacing: .16em; font-weight: 800; }
+.cinema-brand span { margin-left: 12px; color: #bcb4d8; font-size: .7rem; font-weight: 500; }
+.cinema-label { font-size: .85rem; color: #a9a6b6; }
+.cinema-info { min-width: 0; display: grid; gap: 7px; }
+.cinema-eyebrow { color: #bcb4d8; font-size: .7rem; letter-spacing: .16em; }
+.cinema-info strong { font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.2; overflow-wrap: anywhere; }
+#player-meta { color: #a6a3b3; font-size: .85rem; }
+.cinema-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+.cinema-actions button { min-height: 44px; }
+.cinema-hint { padding: 0 24px 18px; margin: 0; color: #9995a9; font-size: .8rem; line-height: 1.5; }
+.player-dialog:fullscreen { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; border-radius: 0; }
+.player-dialog:fullscreen .player-stage { height: calc(100dvh - 210px); aspect-ratio: auto; }
 .player-close,
 .dialog-close {
   position: absolute;
@@ -659,6 +672,7 @@ dialog::backdrop {
 }
 .player-stage {
   aspect-ratio: 16/9;
+  max-height: calc(100dvh - 230px);
   background: black;
 }
 .player-stage iframe,
@@ -1163,6 +1177,7 @@ dialog::backdrop {
   }
   .player-stage {
     min-height: 0;
+    max-height: none;
     height: auto;
     flex: 1;
     aspect-ratio: auto;
@@ -1173,9 +1188,19 @@ dialog::backdrop {
   }
   .player-caption {
     min-height: 52px;
-    padding: 10px 4px 0;
+    padding: 18px 4px 12px;
     font-size: .82rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
   }
+  .cinema-header { position: absolute; top: var(--safe-top); left: var(--safe-left); right: calc(var(--safe-right) + 48px); min-height: 38px; padding: 0 4px; background: none; }
+  .cinema-brand { font-size: .75rem; }
+  .cinema-brand span { font-size: .65rem; margin-left: 7px; }
+  .cinema-label { display: none; }
+  .cinema-actions { gap: 6px; }
+  .cinema-actions button { flex: 1; padding: 10px 8px; font-size: .8rem; }
+  .cinema-hint { padding: 0 4px 8px; font-size: .75rem; }
   .glass-dialog {
     width: 100vw;
     max-width: none;
@@ -1418,5 +1443,6 @@ dialog::backdrop {
     top: max(10px, env(safe-area-inset-top));
     right: max(12px, env(safe-area-inset-right));
   }
-  .player-stage { height: calc(100dvh - 64px); }
+  .player-stage { height: calc(100dvh - 64px); max-height: none; }
+  .player-dialog .cinema-header, .player-dialog .player-caption, .player-dialog .cinema-hint { display: none; }
 }

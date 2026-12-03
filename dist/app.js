@@ -672,6 +672,10 @@ function play(m, { trailer = false } = {}) {
   streamMovie = m;
   remember(m);
   $("#player-title").textContent = m.title;
+  $("#player-mode").textContent = trailer ? "OFFICIAL PREVIEW" : "NOW SHOWING";
+  $("#player-dialog").dataset.trailer = String(trailer);
+  $("#player-meta").textContent = [m.year, m.runtime ? `${m.runtime} min` : "", ...(m.genres || []).slice(0, 2)].filter(Boolean).join(" · ");
+  $("#player-hint").textContent = "Use the player controls for sound, subtitles and picture quality.";
   $("#preview-fallback").hidden = !m.trailer || trailer;
   const frame = $("#stream-frame"),
     video = $("#native-player");
@@ -983,6 +987,20 @@ $("#detail-trailer").onclick = () =>
   play(byId($("#detail-trailer").dataset.trailer), { trailer: true });
 $("#detail-preview-sound").onclick = () => togglePreviewSound("detail");
 $("#player-close").onclick = closePlayer;
+$("#player-reload").onclick = () => {
+  if (streamMovie) play(streamMovie, { trailer: $("#player-dialog").dataset.trailer === "true" });
+};
+$("#player-fullscreen").onclick = async () => {
+  const dialog = $("#player-dialog"), video = $("#native-player");
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (dialog.requestFullscreen) await dialog.requestFullscreen();
+    else if (!video.hidden && video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else $("#player-hint").textContent = "Tap the full-screen control inside the movie player.";
+  } catch {
+    $("#player-hint").textContent = "Tap the full-screen control inside the movie player.";
+  }
+};
 $("#preview-fallback").onclick = () =>
   streamMovie && play(streamMovie, { trailer: true });
 $("#search-open").onclick = () => showSearch();
@@ -1037,7 +1055,7 @@ $("#native-player").ontimeupdate = (e) => {
     );
 };
 addEventListener("message", (e) => {
-  if (!streamMovie || !/^https:\/\/([a-z0-9-]+\.)*vidy\.st$/i.test(e.origin))
+  if (!streamMovie || e.source !== $("#stream-frame").contentWindow || !/^https:\/\/([a-z0-9-]+\.)*vidy\.st$/i.test(e.origin))
     return;
   try {
     const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;

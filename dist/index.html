@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
   </head>
   <body>
     <header class="site-header" id="site-header">
@@ -335,7 +335,8 @@
       </div>
     </section>
 
-    <dialog class="player-dialog" id="player-dialog">
+    <dialog class="player-dialog" id="player-dialog" aria-labelledby="player-title">
+      <header class="cinema-header"><span class="cinema-brand">CINEVYNE <span>CINEMA</span></span><span class="cinema-label">Make yourself comfortable.</span></header>
       <button
         class="player-close"
         id="player-close"
@@ -359,9 +360,10 @@
         ></video>
       </div>
       <div class="player-caption">
-        <strong id="player-title"></strong
-        ><button id="preview-fallback" type="button">Watch trailer</button>
+        <div class="cinema-info"><span class="cinema-eyebrow" id="player-mode">NOW SHOWING</span><strong id="player-title"></strong><span id="player-meta"></span></div>
+        <div class="cinema-actions"><button id="player-reload" type="button" aria-label="Reload movie">Reload</button><button id="preview-fallback" type="button">Watch trailer</button><button id="player-fullscreen" type="button" aria-label="Enter fullscreen">Full screen</button></div>
       </div>
+      <p class="cinema-hint" id="player-hint" role="status">Use the player controls for sound, subtitles and picture quality.</p>
     </dialog>
     <dialog class="search-dialog glass-dialog" id="search-dialog">
       <button class="dialog-close" type="button" data-close="search-dialog">
@@ -464,7 +466,7 @@
         title and location.
       </p>
     </footer>
-    <script src="app.js?v=15"></script>
-    <script src="motion.bundle.js?v=15"></script>
+    <script src="app.js?v=16"></script>
+    <script src="motion.bundle.js?v=16"></script>
   </body>
 </html>
