@@ -6,7 +6,7 @@ Private, static product prototype for a premium streaming service built in Niger
 
 - Responsive movie discovery and live-sports views
 - Transparent liquid-glass interface with layered bubbles and adaptive layouts
-- 100+ dynamically loaded international, genre and Nollywood catalogue titles
+- 100+ dynamically loaded international, genre and Nollywood catalogue titles, subject to live-feed availability
 - Three complete classic films streamed from Internet Archive records marked Public Domain
 - Vidy full-title embeds for supported movies, with official preview fallback where available
 - Native full-length video player with local resume progress
@@ -22,3 +22,9 @@ The catalogue contains Nigerian and international movies and uses TMDB metadata 
 The full-film shelf is intentionally separate. Each player links to its Internet Archive item record and uses a source marked with the Creative Commons Public Domain Mark. These titles prove the full playback experience without republishing unlicensed commercial movies.
 
 Vidy movie routes are connected by TMDB ID. Availability remains title- and territory-dependent and subject to the platform owner's provider agreement. Vidy exposes no current public football/live-sports route.
+
+## Netlify deployment
+
+The repository includes `netlify.toml`. Import the GitHub repository into Netlify with the default settings; the publish directory is already set to `dist` and no build command is required.
+
+The configuration also provides a single-page fallback, disables caching for the service worker, and adds basic browser security headers.
