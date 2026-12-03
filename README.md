@@ -1,6 +1,6 @@
-# NaijaStream MVP
+# CINEVYNE MVP
 
-Private, static product prototype for a premium streaming service built in Nigeria for Nigerian, African and international cinema. `NaijaStream` remains a working title.
+Private, static product prototype for a premium streaming service built in Nigeria for Nigerian, African and international cinema. `CINEVYNE` remains a working title.
 
 ## Current scope
 

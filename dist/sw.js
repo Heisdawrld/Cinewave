@@ -1,4 +1,4 @@
-const CACHE='naijastream-shell-v4';
+const CACHE='cinevyne-shell-v5';
 const SHELL=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./offline.html','./assets/app-icon.svg','./assets/app-icon-192.png','./assets/app-icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
