@@ -1,57 +1,440 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#070b17">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CINEVYNE">
-  <meta name="description" content="A cinematic streaming experience built in Nigeria for stories from everywhere.">
-  <title>CINEVYNE — Cinema from everywhere</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/app-icon-192.png">
-  <link rel="preconnect" href="https://image.tmdb.org">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
-</head>
-<body>
-  <header class="site-header" id="site-header">
-    <a class="brand" href="#home" aria-label="CINEVYNE home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg></span><span>CINEVYNE</span></a>
-    <nav class="glass-nav" aria-label="Primary navigation"><button class="nav-item active" type="button" data-filter="Discover">Discover</button><button class="nav-item" type="button" data-filter="Movies">Movies</button><button class="nav-item" type="button" data-filter="Nollywood">Nollywood</button><button class="nav-item" type="button" data-filter="Classics">Classics</button><button class="nav-item" type="button" id="nav-list">My list</button></nav>
-    <div class="header-actions"><button class="round-button" id="search-open" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><path d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg></button><button class="avatar" type="button" aria-label="Profile">D</button></div>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b17" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="CINEVYNE" />
+    <meta
+      name="description"
+      content="A cinematic streaming experience built in Nigeria for stories from everywhere."
+    />
+    <title>CINEVYNE — Cinema from everywhere</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/app-icon-192.png" />
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#home" aria-label="CINEVYNE home"
+        ><span class="brand-mark" aria-hidden="true"
+          ><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" /></svg></span
+        ><span>CINEVYNE</span></a
+      >
+      <nav class="glass-nav" aria-label="Primary navigation">
+        <button class="nav-item active" type="button" data-filter="Discover">
+          Discover</button
+        ><button class="nav-item" type="button" data-filter="Movies">
+          Movies</button
+        ><button class="nav-item" type="button" data-filter="Nollywood">
+          Nollywood</button
+        ><button class="nav-item" type="button" data-filter="Classics">
+          Classics</button
+        ><button class="nav-item" type="button" id="nav-list">My list</button>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="round-button"
+          id="search-open"
+          type="button"
+          aria-label="Search"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
+            />
+          </svg></button
+        ><button class="avatar" type="button" aria-label="Profile">D</button>
+      </div>
+    </header>
 
-  <main id="home">
-    <section class="hero" id="hero" aria-labelledby="hero-title"><div class="hero-image" aria-hidden="true"></div><div class="hero-shade" aria-hidden="true"></div><div class="hero-content"><span class="select-label">✦ CINEVYNE SELECT</span><h1 id="hero-title"></h1><div class="hero-meta" id="hero-meta"></div><p id="hero-description"></p><div class="hero-actions"><button class="play-button" id="hero-play" type="button"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg><span>Play now</span></button><button class="watch-button" id="hero-save" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5h10v15l-5-3.2-5 3.2v-15Z"/></svg><span>Watchlist</span></button></div></div></section>
+    <main id="home">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div
+          class="preview-layer hero-preview"
+          id="hero-preview"
+          aria-hidden="true"
+        >
+          <iframe
+            id="hero-preview-frame"
+            title="Muted featured preview"
+            allow="autoplay; encrypted-media"
+            tabindex="-1"
+          ></iframe>
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <span class="select-label">✦ CINEVYNE SELECT</span>
+          <h1 id="hero-title"></h1>
+          <div class="hero-meta" id="hero-meta"></div>
+          <p id="hero-description"></p>
+          <div class="hero-actions">
+            <button class="play-button" id="hero-play" type="button">
+              <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" /></svg
+              ><span>Play now</span></button
+            ><button class="watch-button" id="hero-save" type="button">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 4.5h10v15l-5-3.2-5 3.2v-15Z" /></svg
+              ><span>Watchlist</span>
+            </button>
+            <button
+              class="preview-sound muted"
+              id="hero-preview-sound"
+              type="button"
+              aria-label="Turn preview sound on"
+              title="Turn preview sound on"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 9h4l4-3v12l-4-3H5V9Z" />
+                <path
+                  class="sound-waves"
+                  d="M16.5 9.5a4 4 0 0 1 0 5M19 7a7 7 0 0 1 0 10"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
 
-    <section class="catalogue" id="catalogue">
-      <section class="shelf" id="continue-section"><div class="shelf-heading"><div><h2>Continue watching</h2><p>Pick up right where you left off.</p></div><button type="button" data-open-shelf="continue">See all</button></div><div class="media-row landscape-row" id="continue-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Trending now</h2><p>The stories everyone is talking about.</p></div><button type="button" data-open-shelf="trending">See all</button></div><div class="media-row poster-row" id="trending-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>International</h2><p>Big stories from across the world.</p></div><button type="button" data-open-shelf="international">See all</button></div><div class="media-row landscape-row" id="international-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Nollywood</h2><p>Homegrown stories, made for every screen.</p></div><button type="button" data-open-shelf="nollywood">See all</button></div><div class="media-row poster-row" id="nollywood-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Action &amp; thrillers</h2><p>High stakes. No slow moments.</p></div><button type="button" data-open-shelf="action">See all</button></div><div class="media-row landscape-row" id="action-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Comedy &amp; romance</h2><p>Easy watches for a good night in.</p></div><button type="button" data-open-shelf="comedy">See all</button></div><div class="media-row poster-row" id="comedy-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Family favourites</h2><p>Big adventures for everyone on the sofa.</p></div><button type="button" data-open-shelf="family">See all</button></div><div class="media-row landscape-row" id="family-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Animation</h2><p>Hand-drawn worlds, bold CG and anime.</p></div><button type="button" data-open-shelf="animation">See all</button></div><div class="media-row poster-row" id="animation-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Drama</h2><p>Powerful performances and unforgettable stories.</p></div><button type="button" data-open-shelf="drama">See all</button></div><div class="media-row poster-row" id="drama-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Sci-fi &amp; fantasy</h2><p>New worlds, impossible journeys and bigger ideas.</p></div><button type="button" data-open-shelf="scifi">See all</button></div><div class="media-row landscape-row" id="scifi-row"></div></section>
-      <section class="shelf"><div class="shelf-heading"><div><h2>Full movies</h2><p>Complete classics ready to play.</p></div><button type="button" data-open-shelf="full">See all</button></div><div class="media-row landscape-row" id="full-row"></div></section>
+      <section class="catalogue" id="catalogue">
+        <section class="shelf" id="continue-section">
+          <div class="shelf-heading">
+            <div>
+              <h2>Continue watching</h2>
+              <p>Pick up right where you left off.</p>
+            </div>
+            <button type="button" data-open-shelf="continue">See all</button>
+          </div>
+          <div class="media-row landscape-row" id="continue-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Trending now</h2>
+              <p>The stories everyone is talking about.</p>
+            </div>
+            <button type="button" data-open-shelf="trending">See all</button>
+          </div>
+          <div class="media-row poster-row" id="trending-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>International</h2>
+              <p>Big stories from across the world.</p>
+            </div>
+            <button type="button" data-open-shelf="international">
+              See all
+            </button>
+          </div>
+          <div class="media-row landscape-row" id="international-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Nollywood</h2>
+              <p>Homegrown stories, made for every screen.</p>
+            </div>
+            <button type="button" data-open-shelf="nollywood">See all</button>
+          </div>
+          <div class="media-row poster-row" id="nollywood-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Action &amp; thrillers</h2>
+              <p>High stakes. No slow moments.</p>
+            </div>
+            <button type="button" data-open-shelf="action">See all</button>
+          </div>
+          <div class="media-row landscape-row" id="action-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Comedy &amp; romance</h2>
+              <p>Easy watches for a good night in.</p>
+            </div>
+            <button type="button" data-open-shelf="comedy">See all</button>
+          </div>
+          <div class="media-row poster-row" id="comedy-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Family favourites</h2>
+              <p>Big adventures for everyone on the sofa.</p>
+            </div>
+            <button type="button" data-open-shelf="family">See all</button>
+          </div>
+          <div class="media-row landscape-row" id="family-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Animation</h2>
+              <p>Hand-drawn worlds, bold CG and anime.</p>
+            </div>
+            <button type="button" data-open-shelf="animation">See all</button>
+          </div>
+          <div class="media-row poster-row" id="animation-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Drama</h2>
+              <p>Powerful performances and unforgettable stories.</p>
+            </div>
+            <button type="button" data-open-shelf="drama">See all</button>
+          </div>
+          <div class="media-row poster-row" id="drama-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Sci-fi &amp; fantasy</h2>
+              <p>New worlds, impossible journeys and bigger ideas.</p>
+            </div>
+            <button type="button" data-open-shelf="scifi">See all</button>
+          </div>
+          <div class="media-row landscape-row" id="scifi-row"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading">
+            <div>
+              <h2>Full movies</h2>
+              <p>Complete classics ready to play.</p>
+            </div>
+            <button type="button" data-open-shelf="full">See all</button>
+          </div>
+          <div class="media-row landscape-row" id="full-row"></div>
+        </section>
+      </section>
+    </main>
+
+    <section
+      class="detail-view"
+      id="detail-view"
+      hidden
+      aria-labelledby="detail-title"
+    >
+      <div class="detail-image" id="detail-image"></div>
+      <div
+        class="preview-layer detail-preview"
+        id="detail-preview"
+        aria-hidden="true"
+      >
+        <iframe
+          id="detail-preview-frame"
+          title="Muted movie preview"
+          allow="autoplay; encrypted-media"
+          tabindex="-1"
+        ></iframe>
+      </div>
+      <div class="detail-shade"></div>
+      <div class="detail-topbar">
+        <button class="back-button" id="detail-back" type="button">
+          <span>←</span> Back</button
+        ><a class="brand detail-brand" href="#home"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" /></svg></span
+          ><span>CINEVYNE</span></a
+        ><button
+          class="round-button"
+          id="share-button"
+          type="button"
+          aria-label="Share"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M8.5 12.4 15.7 8M8.5 11.6l7.2 4.4M18 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm12 5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="detail-content">
+        <span class="select-label">✦ CINEVYNE SELECT</span>
+        <h1 id="detail-title"></h1>
+        <div class="detail-meta" id="detail-meta"></div>
+        <p class="detail-tagline" id="detail-tagline"></p>
+        <div class="detail-actions">
+          <button class="play-button" id="detail-play" type="button">
+            <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" /></svg
+            ><span>Play movie</span></button
+          ><button class="watch-button" id="detail-save" type="button">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 4.5h10v15l-5-3.2-5 3.2v-15Z" /></svg
+            ><span>Watchlist</span></button
+          ><button class="trailer-button" id="detail-trailer" type="button">
+            Trailer
+          </button>
+          <button
+            class="preview-sound muted"
+            id="detail-preview-sound"
+            type="button"
+            aria-label="Turn preview sound on"
+            title="Turn preview sound on"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9h4l4-3v12l-4-3H5V9Z" />
+              <path
+                class="sound-waves"
+                d="M16.5 9.5a4 4 0 0 1 0 5M19 7a7 7 0 0 1 0 10"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="about-grid">
+          <div>
+            <h2>About the film</h2>
+            <p id="detail-overview"></p>
+          </div>
+          <div class="facts-card" id="detail-facts"></div>
+        </div>
+        <section class="more-like">
+          <h2>More like this</h2>
+          <div class="media-row landscape-row" id="similar-row"></div>
+        </section>
+      </div>
     </section>
-  </main>
 
-  <section class="detail-view" id="detail-view" hidden aria-labelledby="detail-title"><div class="detail-image" id="detail-image"></div><div class="detail-shade"></div><div class="detail-topbar"><button class="back-button" id="detail-back" type="button"><span>←</span> Back</button><a class="brand detail-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg></span><span>CINEVYNE</span></a><button class="round-button" id="share-button" type="button" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M8.5 12.4 15.7 8M8.5 11.6l7.2 4.4M18 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm12 5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></button></div><div class="detail-content"><span class="select-label">✦ CINEVYNE SELECT</span><h1 id="detail-title"></h1><div class="detail-meta" id="detail-meta"></div><p class="detail-tagline" id="detail-tagline"></p><div class="detail-actions"><button class="play-button" id="detail-play" type="button"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg><span>Play movie</span></button><button class="watch-button" id="detail-save" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5h10v15l-5-3.2-5 3.2v-15Z"/></svg><span>Watchlist</span></button><button class="trailer-button" id="detail-trailer" type="button">Trailer</button></div><div class="about-grid"><div><h2>About the film</h2><p id="detail-overview"></p></div><div class="facts-card" id="detail-facts"></div></div><section class="more-like"><h2>More like this</h2><div class="media-row landscape-row" id="similar-row"></div></section></div></section>
-
-  <dialog class="player-dialog" id="player-dialog"><button class="player-close" id="player-close" type="button" aria-label="Close player">×</button><div class="player-stage"><iframe id="stream-frame" title="Movie player" allow="encrypted-media; autoplay *; fullscreen *; picture-in-picture" allowfullscreen></iframe><video id="native-player" controls playsinline preload="metadata"></video></div><div class="player-caption"><strong id="player-title"></strong><button id="preview-fallback" type="button">Watch trailer</button></div></dialog>
-  <dialog class="search-dialog glass-dialog" id="search-dialog"><button class="dialog-close" type="button" data-close="search-dialog">×</button><p class="select-label">FIND YOUR NEXT STORY</p><h2>Search</h2><label class="search-box"><svg viewBox="0 0 24 24"><path d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="search-input" type="search" placeholder="Title, genre or year" autocomplete="off"></label><p class="search-summary" id="search-summary">Search movies from every shelf.</p><div class="search-results" id="search-results"></div></dialog>
-  <dialog class="catalog-dialog glass-dialog" id="catalog-dialog"><button class="dialog-close" type="button" data-close="catalog-dialog">×</button><div class="catalog-dialog-head"><div><p class="select-label">EXPLORE CINEVYNE</p><h2 id="catalog-title">All movies</h2><p class="catalog-count" id="catalog-count"></p></div><label class="catalog-search"><svg viewBox="0 0 24 24"><path d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="catalog-search" type="search" placeholder="Filter this collection" autocomplete="off"></label></div><div class="catalog-grid" id="catalog-grid"></div></dialog>
-  <dialog class="glass-dialog legal-dialog" id="legal-dialog"><button class="dialog-close" type="button" data-close="legal-dialog">×</button><div id="legal-content"></div></dialog>
-  <div class="install-banner" id="install-banner" hidden><div class="install-icon"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg></div><div><strong>Add CINEVYNE to your home screen</strong><span id="install-copy">Open faster and watch in full-screen app mode.</span></div><button id="install-button" type="button">Install</button><button class="install-dismiss" id="install-dismiss" type="button" aria-label="Dismiss">×</button></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg></span><span>CINEVYNE</span></a><div><button type="button" data-legal="terms">Terms</button><button type="button" data-legal="privacy">Privacy</button><button type="button" data-legal="rights">Rights</button></div><p>Movie information and imagery provided by TMDB. Availability may vary by title and location.</p></footer>
-  <script src="app.js?v=8"></script>
-</body>
+    <dialog class="player-dialog" id="player-dialog">
+      <button
+        class="player-close"
+        id="player-close"
+        type="button"
+        aria-label="Close player"
+      >
+        ×
+      </button>
+      <div class="player-stage">
+        <iframe
+          id="stream-frame"
+          title="Movie player"
+          allow="encrypted-media; autoplay *; fullscreen *; picture-in-picture"
+          allowfullscreen
+        ></iframe
+        ><video
+          id="native-player"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+      <div class="player-caption">
+        <strong id="player-title"></strong
+        ><button id="preview-fallback" type="button">Watch trailer</button>
+      </div>
+    </dialog>
+    <dialog class="search-dialog glass-dialog" id="search-dialog">
+      <button class="dialog-close" type="button" data-close="search-dialog">
+        ×
+      </button>
+      <p class="select-label">FIND YOUR NEXT STORY</p>
+      <h2>Search</h2>
+      <label class="search-box"
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
+          /></svg
+        ><input
+          id="search-input"
+          type="search"
+          placeholder="Title, genre or year"
+          autocomplete="off"
+      /></label>
+      <p class="search-summary" id="search-summary">
+        Search movies from every shelf.
+      </p>
+      <div class="search-results" id="search-results"></div>
+    </dialog>
+    <dialog class="catalog-dialog glass-dialog" id="catalog-dialog">
+      <button class="dialog-close" type="button" data-close="catalog-dialog">
+        ×
+      </button>
+      <div class="catalog-dialog-head">
+        <div>
+          <p class="select-label">EXPLORE CINEVYNE</p>
+          <h2 id="catalog-title">All movies</h2>
+          <p class="catalog-count" id="catalog-count"></p>
+        </div>
+        <label class="catalog-search"
+          ><svg viewBox="0 0 24 24">
+            <path
+              d="m20 20-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
+            /></svg
+          ><input
+            id="catalog-search"
+            type="search"
+            placeholder="Filter this collection"
+            autocomplete="off"
+        /></label>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </dialog>
+    <dialog class="glass-dialog legal-dialog" id="legal-dialog">
+      <button class="dialog-close" type="button" data-close="legal-dialog">
+        ×
+      </button>
+      <div id="legal-content"></div>
+    </dialog>
+    <div class="install-banner" id="install-banner" hidden>
+      <div class="install-icon">
+        <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" /></svg>
+      </div>
+      <div>
+        <strong>Add CINEVYNE to your home screen</strong
+        ><span id="install-copy"
+          >Open faster and watch in full-screen app mode.</span
+        >
+      </div>
+      <button id="install-button" type="button">Install</button
+      ><button
+        class="install-dismiss"
+        id="install-dismiss"
+        type="button"
+        aria-label="Dismiss"
+      >
+        ×
+      </button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-footer">
+      <a class="brand" href="#home"
+        ><span class="brand-mark"
+          ><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z" /></svg></span
+        ><span>CINEVYNE</span></a
+      >
+      <div>
+        <button type="button" data-legal="terms">Terms</button
+        ><button type="button" data-legal="privacy">Privacy</button
+        ><button type="button" data-legal="rights">Rights</button>
+      </div>
+      <p>
+        Movie information and imagery provided by TMDB. Availability may vary by
+        title and location.
+      </p>
+    </footer>
+    <script src="app.js?v=9"></script>
+    <script src="motion.bundle.js?v=9"></script>
+  </body>
 </html>
