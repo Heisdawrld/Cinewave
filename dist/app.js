@@ -988,13 +988,19 @@ $("#preview-fallback").onclick = () =>
 $("#search-open").onclick = () => showSearch();
 $("#profile-button").onclick = openTastes;
 $("#tune-tastes").onclick = openTastes;
+$("#mobile-home").onclick = () => {
+  closeDetails();
+  scrollTo({ top: 0, behavior: "smooth" });
+};
+$("#mobile-search").onclick = () => showSearch();
+$("#mobile-profile").onclick = openTastes;
 $("#save-tastes").onclick = () => {
   localStorage.setItem("cinevyne-tastes", JSON.stringify([...tastes]));
   closeDialog($("#taste-dialog"));
   renderAll();
   toast(tastes.size ? "Your For You shelf is now personalized" : "Showing popular picks for now");
 };
-$("#nav-list").onclick = () => {
+const showMyList = () => {
   const items = catalogue.filter((m) => saved.has(m.id));
   showSearch(
     items,
@@ -1003,6 +1009,8 @@ $("#nav-list").onclick = () => {
       : "Your watchlist is empty.",
   );
 };
+$("#nav-list").onclick = showMyList;
+$("#mobile-list").onclick = showMyList;
 $("#search-input").oninput = (e) => runSearch(e.target.value);
 $("#share-button").onclick = async () => {
   const data = {

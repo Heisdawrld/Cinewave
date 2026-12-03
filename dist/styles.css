@@ -7,6 +7,10 @@
   --line: rgba(255, 255, 255, 0.17);
   --lav: #cfcae5;
   --shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+  --safe-top: max(12px, env(safe-area-inset-top));
+  --safe-right: max(12px, env(safe-area-inset-right));
+  --safe-bottom: max(12px, env(safe-area-inset-bottom));
+  --safe-left: max(12px, env(safe-area-inset-left));
 }
 * {
   box-sizing: border-box;
@@ -148,6 +152,7 @@ svg {
   height: 22px;
   stroke-width: 1.9;
 }
+.mobile-dock { display: none; }
 .hero {
   position: relative;
   min-height: clamp(660px, 82vh, 850px);
@@ -912,24 +917,25 @@ dialog::backdrop {
 }
 @media (max-width: 640px) {
   .site-header {
-    padding: max(17px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 17px max(18px, env(safe-area-inset-left));
+    padding: var(--safe-top) var(--safe-right) 12px var(--safe-left);
   }
-  .site-header .round-button {
-    display: none;
+  .site-header .round-button, .avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .header-actions {
+    gap: 8px;
   }
   .brand {
-    font-size: 0.82rem;
+    font-size: 0.76rem;
+    letter-spacing: .12em;
   }
   .brand-mark {
-    width: 31px;
-    height: 31px;
-  }
-  .avatar {
-    width: 42px;
-    height: 42px;
+    width: 29px;
+    height: 29px;
   }
   .hero {
-    min-height: max(700px, 100svh);
+    min-height: max(610px, 100svh);
   }
   .hero-image {
     background-position: 65% 18%;
@@ -944,9 +950,9 @@ dialog::backdrop {
     );
   }
   .hero-content {
-    width: calc(100% - 40px);
-    min-height: max(700px, 100svh);
-    padding: 250px 0 70px;
+    width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    min-height: max(610px, 100svh);
+    padding: clamp(190px, 34svh, 228px) 0 calc(102px + env(safe-area-inset-bottom));
     justify-content: flex-end;
   }
   .select-label {
@@ -955,8 +961,8 @@ dialog::backdrop {
   }
   .hero h1 {
     margin-bottom: 12px;
-    font-size: clamp(2.85rem, 13.8vw, 4rem);
-    line-height: 0.91;
+    font-size: clamp(2.35rem, 12vw, 3.35rem);
+    line-height: 0.94;
   }
   .hero-meta {
     gap: 7px;
@@ -966,10 +972,10 @@ dialog::backdrop {
     margin-left: 7px;
   }
   .hero-content > p {
-    margin: 16px 0 18px;
+    margin: 12px 0 15px;
     display: -webkit-box;
     overflow: hidden;
-    font-size: 0.83rem;
+    font-size: 0.78rem;
     line-height: 1.45;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -981,27 +987,30 @@ dialog::backdrop {
   .hero .play-button {
     flex: 1;
   }
+  .hero .play-button, .hero .watch-button, .hero .preview-sound {
+    height: 48px;
+  }
   .hero .watch-button {
-    min-width: 54px;
-    width: 54px;
+    min-width: 48px;
+    width: 48px;
     padding: 0;
   }
   .hero .watch-button span {
     display: none;
   }
   .catalogue {
-    margin-top: -25px;
+    margin-top: -18px;
   }
   .shelf {
-    width: calc(100% - 32px);
-    margin-bottom: 38px;
+    width: calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    margin-bottom: 30px;
   }
   .shelf-heading {
     margin-bottom: 13px;
   }
   .shelf-heading h2,
   .more-like h2 {
-    font-size: 1.28rem;
+    font-size: 1.12rem;
   }
   .shelf-heading p {
     display: none;
@@ -1010,17 +1019,17 @@ dialog::backdrop {
     font-size: 0.75rem;
   }
   .media-row {
-    gap: 11px;
-    margin-right: -16px;
+    gap: 9px;
+    margin-right: calc(-12px - env(safe-area-inset-right));
   }
   .poster-row {
-    grid-auto-columns: minmax(150px, 46%);
+    grid-auto-columns: minmax(126px, 43%);
   }
   .landscape-row {
-    grid-auto-columns: minmax(250px, 78%);
+    grid-auto-columns: minmax(210px, 70%);
   }
   .card-art {
-    border-radius: 16px;
+    border-radius: 13px;
   }
   .card-copy strong {
     font-size: 0.82rem;
@@ -1053,11 +1062,11 @@ dialog::backdrop {
     );
   }
   .detail-topbar {
-    padding: 16px 20px;
+    padding: var(--safe-top) var(--safe-right) 12px var(--safe-left);
   }
   .back-button {
-    width: 43px;
-    height: 43px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border-radius: 50%;
     font-size: 0;
@@ -1067,16 +1076,16 @@ dialog::backdrop {
     font-size: 1.3rem;
   }
   .detail-topbar > .round-button {
-    width: 43px;
-    height: 43px;
+    width: 38px;
+    height: 38px;
   }
   .detail-content {
-    width: calc(100% - 40px);
-    padding: 210px 0 65px;
+    width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    padding: 190px 0 calc(92px + env(safe-area-inset-bottom));
     min-height: 100dvh;
   }
   .detail-content > h1 {
-    font-size: 3.25rem;
+    font-size: clamp(2.35rem, 12vw, 3.05rem);
     line-height: 0.91;
   }
   .detail-meta {
@@ -1105,12 +1114,12 @@ dialog::backdrop {
     padding: 0 12px;
   }
   .detail-actions .preview-sound {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
   }
   .hero .preview-sound {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
   }
   .about-grid {
     margin-top: 21px;
@@ -1135,21 +1144,56 @@ dialog::backdrop {
     max-width: none;
     height: 100dvh;
     max-height: none;
+    margin: 0;
+    padding: calc(var(--safe-top) + 50px) var(--safe-right) var(--safe-bottom) var(--safe-left);
     border: 0;
     border-radius: 0;
+    background: #020205;
+  }
+  .player-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .player-close, .dialog-close {
+    top: var(--safe-top);
+    right: var(--safe-right);
+    width: 38px;
+    height: 38px;
+    background: rgba(18, 20, 30, .92);
   }
   .player-stage {
-    height: calc(100dvh - 62px - env(safe-area-inset-bottom));
+    min-height: 0;
+    height: auto;
+    flex: 1;
     aspect-ratio: auto;
     display: grid;
     place-items: center;
+    border-radius: 18px;
+    overflow: hidden;
   }
   .player-caption {
-    min-height: 62px;
+    min-height: 52px;
+    padding: 10px 4px 0;
+    font-size: .82rem;
   }
   .glass-dialog {
-    padding: 35px 20px;
-    border-radius: 24px;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: calc(var(--safe-top) + 48px) var(--safe-right) calc(var(--safe-bottom) + 84px) var(--safe-left);
+    border: 0;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+  .glass-dialog h2 {
+    font-size: clamp(2rem, 10vw, 2.55rem);
+    margin-bottom: 18px;
+  }
+  .search-box {
+    height: 50px;
+    border-radius: 15px;
   }
   .taste-dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: max(56px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
   .taste-dialog h2 { font-size: clamp(2rem, 10vw, 2.8rem); }
@@ -1170,13 +1214,52 @@ dialog::backdrop {
   }
   .site-footer {
     grid-template-columns: 1fr;
-    padding: 35px 20px 50px;
+    padding: 35px var(--safe-right) calc(105px + env(safe-area-inset-bottom)) var(--safe-left);
   }
   .site-footer > div {
     flex-wrap: wrap;
   }
   .site-footer p {
     grid-column: auto;
+  }
+  .mobile-dock {
+    position: fixed;
+    z-index: 90;
+    left: calc(var(--safe-left) + 2px);
+    right: calc(var(--safe-right) + 2px);
+    bottom: var(--safe-bottom);
+    min-height: 62px;
+    padding: 7px 8px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(15,18,31,.84);
+    box-shadow: 0 20px 60px rgba(0,0,0,.55), inset 0 1px rgba(255,255,255,.08);
+    -webkit-backdrop-filter: blur(26px) saturate(135%);
+    backdrop-filter: blur(26px) saturate(135%);
+  }
+  .mobile-dock button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    gap: 2px;
+    color: #b8bac7;
+    background: transparent;
+  }
+  .mobile-dock button:active { color: white; background: rgba(255,255,255,.1); }
+  .mobile-dock svg { width: 19px; height: 19px; }
+  .mobile-dock span { font-size: .78rem; line-height: 1; }
+  body.modal-open .mobile-dock { display: none; }
+  .toast {
+    top: calc(var(--safe-top) + 48px);
+    bottom: auto;
+    width: min(310px, calc(100vw - 32px));
+    text-align: center;
   }
 }
 @media (display-mode: standalone) {
@@ -1278,14 +1361,14 @@ dialog::backdrop {
     width: 100vw;
     height: 100dvh;
     max-height: none;
-    padding: 24px 16px;
+    padding: calc(var(--safe-top) + 44px) var(--safe-right) calc(var(--safe-bottom) + 84px) var(--safe-left);
     border: 0;
     border-radius: 0;
   }
   .catalog-dialog-head {
-    top: -24px;
-    margin: -24px -16px 22px;
-    padding: 28px 52px 18px 16px;
+    top: 0;
+    margin: 0 calc(0px - var(--safe-right)) 22px calc(0px - var(--safe-left));
+    padding: 4px 52px 16px var(--safe-left);
     display: block;
   }
   .catalog-dialog-head h2 {
@@ -1308,13 +1391,32 @@ dialog::backdrop {
   .site-header { padding-left: 12px; padding-right: 12px; }
   .brand { letter-spacing: .1em; }
   .hero-content { width: calc(100% - 28px); }
-  .hero h1 { font-size: 2.7rem; }
+  .hero h1 { font-size: 2.2rem; }
   .shelf { width: calc(100% - 24px); }
   .media-row { margin-right: -12px; }
-  .poster-row { grid-auto-columns: minmax(138px, 48%); }
-  .landscape-row { grid-auto-columns: minmax(228px, 82%); }
+  .poster-row { grid-auto-columns: minmax(118px, 45%); }
+  .landscape-row { grid-auto-columns: minmax(195px, 74%); }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero, .hero-content { min-height: 620px; }
-  .site-header { position: absolute; }
+  .site-header {
+    position: absolute;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .player-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+    border: 0;
+    border-radius: 0;
+  }
+  .player-close {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  .player-stage { height: calc(100dvh - 64px); }
 }

@@ -1,4 +1,4 @@
-const CACHE = "cinevyne-shell-v11";
+const CACHE = "cinevyne-shell-v15";
 const SHELL = [
   "./",
   "./index.html",
