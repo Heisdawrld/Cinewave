@@ -16,7 +16,7 @@
 
   const discover = document.createElement('section');
   discover.className = 'discovery-studio';
-  discover.innerHTML = `<div class="discovery-heading"><div><p class="eyebrow">YOUR EVENING, UPGRADED</p><h2>What are you in the mood for?</h2></div><button type="button" class="surprise-button">✦ Pick for me</button></div><div class="mood-grid"></div>`;
+  discover.innerHTML = `<div class="discovery-heading"><div><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2>What are you in the mood for?</h2></div><button type="button" class="surprise-button">✦ Pick for me</button></div><div class="mood-grid"></div>`;
   q('#catalogue').prepend(discover);
   const moods = [
     {title:'A little escape', sub:'Big worlds. Bigger imagination.', key:'scifi', id:693134},
