@@ -402,12 +402,23 @@ function progressFor(m) {
     ? Math.min(94, Math.max(4, Math.round((seconds / (m.runtime * 60)) * 100)))
     : 0;
 }
-function card(m, type = "poster") {
+function cardImage(m, type) {
+  if (type !== "landscape") return m.poster;
+  // TMDB's `original` backdrops are needlessly large for a shelf card. Keep
+  // the same artwork, but request the responsive w780 rendition instead.
+  return m.backdrop ? m.backdrop.replace("/original/", "/w780/") : m.poster;
+}
+function card(m, type = "poster", index = 0) {
   const progress = progressFor(m);
-  return `<article class="movie-card ${type === "landscape" ? "landscape-card" : "poster-card"}" tabindex="0" data-details="${m.id}" aria-label="${m.title}, ${m.year}"><div class="card-art"><img src="${type === "landscape" ? m.backdrop : m.poster}" alt="${m.title}" loading="lazy"><button class="card-save ${saved.has(m.id) ? "saved" : ""}" type="button" data-save="${m.id}" aria-label="${saved.has(m.id) ? "Remove from" : "Add to"} watchlist"><svg viewBox="0 0 24 24"><path d="M7 4.5h10v15l-5-3.2-5 3.2v-15Z"/></svg></button>${progress ? `<span class="progress-track"><i style="width:${progress}%"></i></span>` : ""}<div class="card-copy"><strong>${m.title}</strong><span>${m.year} · ${m.genres.slice(0, 2).join(" / ")}</span></div></div>${type === "poster" ? `<div class="card-copy"><strong>${m.title}</strong><span>${m.year} · ${m.genres.slice(0, 2).join(" / ")}</span></div>` : ""}</article>`;
+  const priority = index < 5 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  const src = cardImage(m, type);
+  const fallback = type === "landscape" && m.poster && m.poster !== src
+    ? ` onerror="this.onerror=null;this.src='${m.poster}'"`
+    : "";
+  return `<article class="movie-card ${type === "landscape" ? "landscape-card" : "poster-card"}" tabindex="0" data-details="${m.id}" aria-label="${m.title}, ${m.year}"><div class="card-art"><img src="${src}" alt="${m.title}" ${priority} decoding="async"${fallback}><button class="card-save ${saved.has(m.id) ? "saved" : ""}" type="button" data-save="${m.id}" aria-label="${saved.has(m.id) ? "Remove from" : "Add to"} watchlist"><svg viewBox="0 0 24 24"><path d="M7 4.5h10v15l-5-3.2-5 3.2v-15Z"/></svg></button>${progress ? `<span class="progress-track"><i style="width:${progress}%"></i></span>` : ""}<div class="card-copy"><strong>${m.title}</strong><span>${m.year} · ${m.genres.slice(0, 2).join(" / ")}</span></div></div>${type === "poster" ? `<div class="card-copy"><strong>${m.title}</strong><span>${m.year} · ${m.genres.slice(0, 2).join(" / ")}</span></div>` : ""}</article>`;
 }
 function renderRow(id, items, type) {
-  $(id).innerHTML = items.map((m) => card(m, type)).join("");
+  $(id).innerHTML = items.map((m, index) => card(m, type, index)).join("");
 }
 const hasGenre = (movie, ...genres) =>
   genres.some((genre) => movie.genres.includes(genre));
@@ -808,7 +819,7 @@ function renderCollection(items) {
   $("#catalog-count").textContent =
     `${items.length} movie${items.length === 1 ? "" : "s"} available`;
   $("#catalog-grid").innerHTML = items.length
-    ? items.map((m) => card(m, "poster")).join("")
+    ? items.map((m, index) => card(m, "poster", index)).join("")
     : '<p class="catalog-grid-empty">No movies match this search.</p>';
   dispatchEvent(new Event("cinevyne:refresh"));
 }
