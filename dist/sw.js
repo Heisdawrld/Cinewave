@@ -1,9 +1,11 @@
-const CACHE = "cinevyne-shell-v18";
+const CACHE = "cinevyne-shell-v20";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./experience.js",
+  "./experience.css",
   "./account.bundle.js",
   "./motion.bundle.js",
   "./manifest.webmanifest",

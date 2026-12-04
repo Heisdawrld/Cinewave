@@ -614,7 +614,6 @@ function setHero(m) {
     m.year,
     m.genres.slice(0, 2).join(" / "),
     runtime(m.runtime),
-    "4K",
   ]
     .map((x) => `<span>${x}</span>`)
     .join("");
@@ -643,8 +642,6 @@ function details(m) {
     m.year,
     m.genres.slice(0, 2).join(" / "),
     runtime(m.runtime),
-    "4K HDR",
-    "16+",
     `★ ${m.rating}`,
   ]
     .map((x) => `<span>${x}</span>`)
@@ -652,7 +649,7 @@ function details(m) {
   $("#detail-tagline").textContent = m.overview.split(". ")[0] + ".";
   $("#detail-overview").textContent = m.overview;
   $("#detail-facts").innerHTML =
-    `<span>Language</span><b>${String(m.original_language || "EN").toUpperCase()}</b><span>Subtitles</span><b>EN</b><span>Video</span><b>HD / 4K</b><span>Audio</span><b>Stereo</b><span>Rated</span><b>16+</b><span>Genre</span><b>${m.genres.slice(0, 2).join(" / ")}</b>`;
+    `<span>Year</span><b>${m.year}</b><span>Genre</span><b>${m.genres.slice(0, 2).join(" / ")}</b><span>Audience score</span><b>${m.rating} / 10</b>`;
   $("#detail-play").dataset.play = m.id;
   $("#detail-trailer").dataset.trailer = m.id;
   $("#detail-trailer").hidden = !m.trailer;
@@ -817,7 +814,7 @@ const collectionTitles = {
 };
 function renderCollection(items) {
   $("#catalog-count").textContent =
-    `${items.length} movie${items.length === 1 ? "" : "s"} available`;
+    `${items.length.toLocaleString()} title${items.length === 1 ? "" : "s"} to explore`;
   $("#catalog-grid").innerHTML = items.length
     ? items.map((m, index) => card(m, "poster", index)).join("")
     : '<p class="catalog-grid-empty">No movies match this search.</p>';
@@ -890,7 +887,6 @@ async function hydrate() {
   catalogue = [...unique.values()];
   activeMovie = byId(693134) || catalogue[0];
   renderAll();
-  toast(`${catalogue.length} movies ready — loading the full library`);
   const hash = location.hash.match(/^#movie-(\d+)$/);
   if (hash) details(byId(hash[1]));
 
@@ -908,7 +904,6 @@ async function hydrate() {
     if ((start - 9) % 18 === 0) renderAll();
   }
   renderAll();
-  toast(`${catalogue.length.toLocaleString()} movies ready to explore`);
   if (hash && $("#detail-view").hidden) details(byId(hash[1]));
 }
 const legal = {
