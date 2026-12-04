@@ -3,9 +3,14 @@ import { createClient } from '@supabase/supabase-js';
 const db = createClient('https://cnopgpexsrvkurbptcuo.supabase.co', 'sb_publishable_Ez9Tr7WHQvM9L0cmaGakbw_6rhV0wnh');
 const el = id => document.getElementById(id);
 let user = null, mode = 'signup', generation = 0;
+const personIcon = el('profile-button').innerHTML;
+const displayName = () => String(user?.user_metadata?.display_name || '').trim().slice(0,40);
 const message = text => { el('account-status').textContent = text; };
 function screen(next = 'signup') {
   mode = next;
+  el('account-name-label').hidden = next !== 'signup';
+  el('account-name-label').style.display = next === 'signup' ? '' : 'none';
+  el('account-name').required = next === 'signup';
   el('account-title').textContent = user && next !== 'password' ? 'Your account' : ({signup:'Join CINEVYNE',login:'Welcome back',reset:'Reset your password',password:'Choose a new password'})[next];
   el('account-form').hidden = Boolean(user) && next !== 'password';
   el('account-member').hidden = !user || next === 'password';
@@ -18,7 +23,7 @@ function screen(next = 'signup') {
   el('account-switch').textContent = next === 'signup' ? 'Already a member? Sign in' : 'New here? Create account';
   el('account-switch').hidden = next === 'password';
   el('account-reset').hidden = next !== 'login';
-  el('account-email-display').textContent = user?.email || '';
+  el('account-email-display').textContent = [displayName(), user?.email].filter(Boolean).join(' · ');
   message('');
 }
 function open(next) {
@@ -28,6 +33,10 @@ function open(next) {
 }
 window.cinevyneAccount = {
   open,
+  requireSignup() {
+    open('signup');
+    message('Create an account or sign in to save movies to your watchlist.');
+  },
   async saveMovie(id, keep) {
     if (!user) return;
     const result = keep ? await db.from('watchlist').upsert({user_id:user.id,movie_id:id}) : await db.from('watchlist').delete().eq('user_id',user.id).eq('movie_id',id);
@@ -42,6 +51,13 @@ window.cinevyneAccount = {
 async function loadAccount(session) {
   const token = ++generation;
   user = session?.user || null;
+  const name = displayName();
+  if (name) el('profile-button').textContent = [...name][0].toLocaleUpperCase();
+  else el('profile-button').innerHTML = personIcon;
+  let greeting = document.getElementById('personal-greeting');
+  if (!greeting) { greeting = document.createElement('p'); greeting.id='personal-greeting'; greeting.className='eyebrow'; document.querySelector('.discovery-heading > div')?.prepend(greeting); }
+  greeting.textContent = name ? `Welcome back, ${name}` : '';
+  greeting.hidden = !name;
   el('profile-button').setAttribute('aria-label', user ? 'Your account' : 'Sign up or sign in');
   el('profile-button').title = user ? 'Your account' : 'Sign up or sign in';
   if (user) {
@@ -65,7 +81,11 @@ el('account-form').onsubmit=async event=>{
   const email=el('account-email').value.trim(), password=el('account-password').value;
   try {
     let result;
-    if(mode==='signup') result=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://cinevyne.netlify.app/'}});
+    if(mode==='signup') {
+      const name = el('account-name').value.trim();
+      if (!name) throw new Error('Please enter your display name.');
+      result=await db.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:'https://cinevyne.netlify.app/'}});
+    }
     else if(mode==='login') result=await db.auth.signInWithPassword({email,password});
     else if(mode==='reset') result=await db.auth.resetPasswordForEmail(email,{redirectTo:'https://cinevyne.netlify.app/'});
     else result=await db.auth.updateUser({password});

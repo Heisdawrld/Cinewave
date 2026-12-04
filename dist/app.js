@@ -328,9 +328,7 @@ const seeds = [...nigerianSeeds, ...globalSeeds],
   image = (p, size = "w500") => (p ? `${IMG}/${size}${p}` : ""),
   runtime = (m) =>
     `${Math.floor((Number(m) || 110) / 60)}h ${(Number(m) || 110) % 60}m`;
-const saved = new Set(
-  readStoredArray("naijastream-list").map(Number),
-);
+const saved = new Set();
 let catalogue = [...seeds.map(normalize), ...classics],
   activeMovie = catalogue.find((m) => m.id === 693134),
   streamMovie = null,
@@ -430,7 +428,7 @@ let tastes = new Set(readStoredArray("cinevyne-tastes"));
 addEventListener('account:data', event => {
   accountActive = Boolean(event.detail);
   saved.clear();
-  (event.detail?.saved || readStoredArray('naijastream-list')).forEach(id=>saved.add(Number(id)));
+  (event.detail?.saved || []).forEach(id=>saved.add(Number(id)));
   tastes = new Set(event.detail?.tastes || readStoredArray('cinevyne-tastes'));
   renderAll();
 });
@@ -749,6 +747,10 @@ function closePlayer() {
 }
 function toggle(m) {
   if (!m) return;
+  if (!accountActive) {
+    window.cinevyneAccount?.requireSignup();
+    return;
+  }
   if (saved.has(m.id)) {
     saved.delete(m.id);
     toast(`${m.title} removed from your watchlist`);
@@ -1039,6 +1041,7 @@ $("#save-tastes").onclick = () => {
   toast(tastes.size ? "Your For You shelf is now personalized" : "Showing popular picks for now");
 };
 const showMyList = () => {
+  if (!accountActive) { window.cinevyneAccount?.requireSignup(); return; }
   const items = catalogue.filter((m) => saved.has(m.id));
   showSearch(
     items,
